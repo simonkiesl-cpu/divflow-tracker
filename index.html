@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F1115" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DivFlow – Dividenden & Cashflow PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js & PDF.js (für Client-Side Trade Republic PDF Parsing) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>DivFlow</h1>
+      <span id="market-status" class="status-badge">Lade Marktdaten...</span>
+    </div>
+    <label class="toggle-pill" title="Krypto-Staking im Cashflow anzeigen">
+      <input type="checkbox" id="toggle-staking" checked />
+      <span>+ Staking</span>
+    </label>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DASHBOARD & PROGNOSE -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="hero-card">
+        <div class="hero-label">Prognostizierter Jahres-Cashflow (Brutto)</div>
+        <div class="hero-value" id="kpi-annual-div">0,00 €</div>
+        <div class="hero-sub">
+          <span>Ø <strong id="kpi-monthly-div">0,00 €</strong> / Monat</span>
+          <span>YoC: <strong id="kpi-yoc" class="accent-green">0,00 %</strong></span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-label">Portfoliowert</span>
+          <span class="kpi-num" id="kpi-portfolio-val">0,00 €</span>
+          <span class="kpi-delta" id="kpi-total-return">+0,00 %</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Aktuelle Rendite</span>
+          <span class="kpi-num" id="kpi-current-yield">0,00 %</span>
+          <span class="kpi-subtext" id="kpi-received-ytd">Erhalten: 0,00 €</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>12-Monats Cashflow-Prognose (Brutto)</h3>
+        <div class="chart-wrapper">
+          <canvas id="chart-forecast"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Historische Ausschüttungen & Staking</h3>
+        <div class="chart-wrapper">
+          <canvas id="chart-history"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIVIDENDEN-KALENDER -->
+    <section id="tab-calendar" class="tab-content">
+      <div class="section-header">
+        <h2>Anstehende Zahlungen & Ex-Tage</h2>
+        <p class="muted">Hochrechnung auf Basis aktueller Stückzahlen (Brutto in EUR)</p>
+      </div>
+      <div id="calendar-list" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 3: PORTFOLIO POSITIONEN -->
+    <section id="tab-portfolio" class="tab-content">
+      <div class="card">
+        <h3>Asset-Allokation</h3>
+        <div class="chart-wrapper-small">
+          <canvas id="chart-allocation"></canvas>
+        </div>
+      </div>
+      <div class="section-header">
+        <h2>Deine Positionen</h2>
+      </div>
+      <div id="positions-list" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 4: MULTI-BROKER IMPORT & BACKUP -->
+    <section id="tab-import" class="tab-content">
+      <div class="card">
+        <h2>Broker-Import (Local-First)</h2>
+        <p class="muted">Deine Dateien werden <strong>nur lokal im Browser</strong> verarbeitet. Dubletten werden automatisch ignoriert.</p>
+        
+        <div class="form-group">
+          <label for="broker-select">Broker / Format wählen</label>
+          <select id="broker-select" class="input-field">
+            <option value="auto">Automatisch erkennen (CSV / PDF / JSON)</option>
+            <option value="tr_pdf">Trade Republic (PDF-Abrechnungen)</option>
+            <option value="tr_csv">Trade Republic (pytr CSV / JSON)</option>
+            <option value="t212">Trading 212 (Offizieller CSV-Export)</option>
+            <option value="coinbase">Coinbase (Offizieller CSV-Export)</option>
+          </select>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <input type="file" id="file-input" multiple accept=".csv,.pdf,.json" hidden />
+          <div class="drop-icon">📥</div>
+          <p><strong>Dateien auswählen</strong> oder hierher ziehen</p>
+          <span class="muted">Unterstützt mehrere PDFs & CSVs gleichzeitig</span>
+        </div>
+        <div id="import-log" class="import-log"></div>
+      </div>
+
+      <div class="card">
+        <h3>Manuelle Transaktion hinzufügen</h3>
+        <form id="manual-tx-form" class="manual-form">
+          <input type="text" id="tx-ticker" placeholder="Ticker (z.B. AAPL, O, ETH-EUR)" class="input-field" required />
+          <div class="row-2">
+            <select id="tx-type" class="input-field">
+              <option value="BUY">Kauf</option>
+              <option value="SELL">Verkauf</option>
+              <option value="DIVIDEND">Dividende (Brutto)</option>
+              <option value="STAKING">Staking-Reward</option>
+            </select>
+            <input type="date" id="tx-date" class="input-field" required />
+          </div>
+          <div class="row-2">
+            <input type="number" step="any" id="tx-qty" placeholder="Stückzahl" class="input-field" required />
+            <input type="number" step="any" id="tx-amount" placeholder="Gesamtbetrag in EUR" class="input-field" required />
+          </div>
+          <button type="submit" class="btn-primary">Speichern</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Zero-Knowledge Backup & Reset</h3>
+        <p class="muted">Sichere deine lokalen Daten als JSON-Datei für einen Gerätewechsel.</p>
+        <div class="row-2">
+          <button id="btn-export-json" class="btn-secondary">📤 Backup Export</button>
+          <button id="btn-import-json" class="btn-secondary">📥 Backup Import</button>
+          <input type="file" id="backup-file-input" accept=".json" hidden />
+        </div>
+        <button id="btn-load-demo" class="btn-outline" style="margin-top: 12px; width: 100%;">🎯 Demo-Portfolio laden</button>
+        <button id="btn-clear-data" class="btn-danger" style="margin-top: 8px; width: 100%;">🗑️ Alle lokalen Daten löschen</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION (EINHAND-BEDIENUNG) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="tab-dashboard">
+      <span class="nav-icon">📊</span>
+      <span>Cashflow</span>
+    </button>
+    <button class="nav-item" data-tab="tab-calendar">
+      <span class="nav-icon">📅</span>
+      <span>Kalender</span>
+    </button>
+    <button class="nav-item" data-tab="tab-portfolio">
+      <span class="nav-icon">💼</span>
+      <span>Portfolio</span>
+    </button>
+    <button class="nav-item" data-tab="tab-import">
+      <span class="nav-icon">⚡</span>
+      <span>Import</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
