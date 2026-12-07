@@ -1,0 +1,12 @@
+{
+  "assets": [
+    { "ticker": "AAPL", "isin": "US0378331005", "name": "Apple Inc.", "type": "stock" },
+    { "ticker": "MSFT", "isin": "US5949181045", "name": "Microsoft Corp.", "type": "stock" },
+    { "ticker": "O", "isin": "US7561091049", "name": "Realty Income", "type": "stock" },
+    { "ticker": "ALV.DE", "isin": "DE0008404005", "name": "Allianz SE", "type": "stock" },
+    { "ticker": "VWCE.DE", "isin": "IE00BK5BQT80", "name": "Vanguard FTSE All-World", "type": "etf" },
+    { "ticker": "BTC-EUR", "isin": "CRYPTO-BTC", "name": "Bitcoin", "type": "crypto" },
+    { "ticker": "ETH-EUR", "isin": "CRYPTO-ETH", "name": "Ethereum", "type": "crypto", "stakingApy": 3.4 },
+    { "ticker": "SOL-EUR", "isin": "CRYPTO-SOL", "name": "Solana", "type": "crypto", "stakingApy": 6.2 }
+  ]
+}
