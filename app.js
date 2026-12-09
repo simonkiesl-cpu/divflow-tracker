@@ -234,23 +234,33 @@ function parseCSVText(text, selectedBroker) {
       };
       const rawType = String(row.type || '').trim().toUpperCase();
       const date = String(row.date || row.datetime || '').slice(0, 10);
-      const ticker = resolveTicker(row.symbol);
-      const signedAmount = parseNumber(row.amount);
-      const fee = parseNumber(row.fee);
       const shares = parseNumber(row.shares);
+      const price = parseNumber(row.price);
+      const signedAmount = parseNumber(row.amount);
+      const currency = row.currency || 'EUR';
+      let ticker = resolveTicker(row.symbol);
       let type = null;
       let amountEur = 0;
+      const feeEur = Math.abs(convertToEur(parseNumber(row.fee), currency));
+      const taxEur = convertToEur(parseNumber(row.tax), currency);
 
       if (rawType === 'BUY') {
         type = 'BUY';
-        amountEur = Math.abs(signedAmount) + Math.abs(fee);
+        amountEur = Math.abs(convertToEur(signedAmount, currency));
       } else if (rawType === 'SELL') {
         type = 'SELL';
-        amountEur = Math.abs(signedAmount);
+        amountEur = Math.abs(convertToEur(signedAmount, currency));
       } else if (rawType === 'DIVIDEND') {
         type = 'DIVIDEND';
-        // amount is the gross dividend in the payout currency; preserve negative corrections.
-        amountEur = convertToEur(signedAmount, row.currency || 'EUR');
+        // amount is the gross dividend; taxes are kept separately and reversals stay negative.
+        amountEur = convertToEur(signedAmount, currency);
+      } else if (rawType === 'INTEREST_PAYMENT') {
+        type = 'INTEREST';
+        ticker = 'TR-CASH';
+        amountEur = convertToEur(signedAmount, currency);
+      } else if (rawType === 'FREE_RECEIPT' && row.asset_class === 'CRYPTO' && ticker !== 'UNKNOWN') {
+        type = 'STAKING';
+        amountEur = Math.abs(convertToEur(shares * price, currency));
       }
 
       if (type && date && ticker !== 'UNKNOWN') {
@@ -262,6 +272,8 @@ function parseCSVText(text, selectedBroker) {
           type,
           qty: Math.abs(shares),
           amountEur,
+          feeEur,
+          taxEur,
           broker: 'Trade Republic'
         });
       } else if (!type) {
@@ -406,16 +418,17 @@ function calculatePortfolioState(includeStaking) {
         qty: 0,
         costBasisEur: 0,
         receivedDivEur: 0,
-        receivedStakingEur: 0
+        receivedStakingEur: 0,
+        receivedInterestEur: 0
       };
     }
     const h = holdings[tx.ticker];
     const ym = tx.date.slice(0, 7);
-    if (!monthlyHistory[ym]) monthlyHistory[ym] = { div: 0, staking: 0 };
+    if (!monthlyHistory[ym]) monthlyHistory[ym] = { div: 0, staking: 0, interest: 0 };
 
     if (tx.type === 'BUY') {
       h.qty += tx.qty;
-      h.costBasisEur += tx.amountEur;
+      h.costBasisEur += tx.amountEur + (tx.feeEur || 0);
     } else if (tx.type === 'SELL') {
       if (h.qty > 0) {
         const avgCost = h.costBasisEur / h.qty;
@@ -431,6 +444,10 @@ function calculatePortfolioState(includeStaking) {
       h.receivedStakingEur += tx.amountEur;
       monthlyHistory[ym].staking += tx.amountEur;
       if (tx.date.startsWith(currentYear) && includeStaking) totalReceivedYtd += tx.amountEur;
+    } else if (tx.type === 'INTEREST') {
+      h.receivedInterestEur += tx.amountEur;
+      monthlyHistory[ym].interest += tx.amountEur;
+      if (tx.date.startsWith(currentYear)) totalReceivedYtd += tx.amountEur;
     }
   }
 
@@ -654,9 +671,15 @@ function renderCharts(state, includeStaking) {
       labels: sortedMonths.length ? sortedMonths : ['Keine Historie'],
       datasets: [
         {
-          label: 'Dividenden (€)',
+          label: 'Dividenden brutto (€)',
           data: sortedMonths.map((m) => Number(state.monthlyHistory[m].div.toFixed(2))),
           backgroundColor: '#10B981',
+          borderRadius: 4
+        },
+        {
+          label: 'Zinsen (€)',
+          data: sortedMonths.map((m) => Number((state.monthlyHistory[m].interest || 0).toFixed(2))),
+          backgroundColor: '#3B82F6',
           borderRadius: 4
         },
         ...(includeStaking ? [{
@@ -821,7 +844,9 @@ function renderImportPreview() {
       tx.ticker,
       tx.type,
       Number(tx.qty || 0).toString(),
-      new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.amountEur || 0)
+      new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.amountEur || 0),
+      new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.feeEur || 0),
+      new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.taxEur || 0)
     ]) {
       const cell = document.createElement('td');
       cell.textContent = value;
