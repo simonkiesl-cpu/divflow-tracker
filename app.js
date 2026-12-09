@@ -765,12 +765,16 @@ function setupEventListeners() {
   });
   fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
   document.getElementById('btn-confirm-import').addEventListener('click', () => {
-    const res = addTransactionsDeduplicated(pendingImport);
-    const warningSummary = importWarnings.length
-      ? ` ${importWarnings.length} nicht unterstützte Zeilen wurden übersprungen.`
-      : '';
+    const includeFreeReceipts = document.getElementById('include-free-receipts').checked;
+    const accepted = pendingImport.filter((tx) => includeFreeReceipts || tx.sourceType !== 'FREE_RECEIPT');
+    const excludedRewards = pendingImport.length - accepted.length;
+    const res = addTransactionsDeduplicated(accepted);
+    const warningSummary = [
+      importWarnings.length ? `${importWarnings.length} nicht unterstützte CSV-Zeilen übersprungen.` : '',
+      excludedRewards ? `${excludedRewards} FREE_RECEIPT-Zeilen wegen unklarer Zuordnung ausgelassen.` : ''
+    ].filter(Boolean).join(' ');
     document.getElementById('import-log').textContent =
-      `Import abgeschlossen: ${res.added} neu, ${res.skipped} Dubletten übersprungen.${warningSummary}`;
+      `Import abgeschlossen: ${res.added} neu, ${res.skipped} Dubletten übersprungen. ${warningSummary}`;
     cancelImportPreview();
   });
   document.getElementById('btn-cancel-import').addEventListener('click', cancelImportPreview);
@@ -856,7 +860,7 @@ function renderImportPreview() {
       ? ` ${importWarnings.length} weitere Zeilen werden übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 4).join(', ')}).`
       : '') +
     (inferredStakingCount
-      ? ` ${inferredStakingCount} FREE_RECEIPT-Kryptozeilen sind als geschätzte Staking-Rewards markiert (Stück × Kurs). Prüfe sie; ein FREE_RECEIPT kann auch ein Depotzugang sein.`
+      ? ` ${inferredStakingCount} FREE_RECEIPT-Kryptozeilen werden nur mit dem Häkchen unten als geschätzte Staking-Rewards (Stück × Kurs) übernommen; sie können auch Depotzugänge sein.`
       : '');
 
   const pageStart = importPreviewPage * IMPORT_PREVIEW_PAGE_SIZE;
@@ -914,6 +918,7 @@ async function handleFiles(fileList) {
 
     pendingImport = allParsed;
     importPreviewPage = 0;
+    document.getElementById('include-free-receipts').checked = false;
     renderImportPreview();
     document.getElementById('import-log').textContent = '';
   } catch (error) {
