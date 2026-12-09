@@ -92,7 +92,8 @@
     <section id="tab-import" class="tab-content">
       <div class="card">
         <h2>Broker-Import (Local-First)</h2>
-        <p class="muted">Deine Dateien werden <strong>nur lokal im Browser</strong> verarbeitet. Dubletten werden automatisch ignoriert.</p>
+        <p class="muted">Dateien werden lokal im Browser verarbeitet. Prüfe jede Vorschau, bevor Buchungen gespeichert werden; wiederholte Importe werden anhand der Transaktions-ID erkannt.</p>
+        <p class="muted">Trade Republic: In der App unter Profil → Kontoauszüge → Transaktionsexport eine CSV exportieren und hier auswählen.</p>
         
         <div class="form-group">
           <label for="broker-select">Broker / Format wählen</label>
@@ -110,6 +111,33 @@
           <div class="drop-icon">📥</div>
           <p><strong>Dateien auswählen</strong> oder hierher ziehen</p>
           <span class="muted">Unterstützt mehrere PDFs & CSVs gleichzeitig</span>
+        </div>
+        <div id="import-preview" class="import-preview" hidden>
+          <div class="preview-heading">
+            <h3>Import prüfen</h3>
+            <span id="import-preview-count" class="muted"></span>
+          </div>
+          <p id="import-preview-summary" class="muted"></p>
+          <label id="include-free-receipts-option" class="preview-option" hidden>
+            <input id="include-free-receipts" type="checkbox" />
+            FREE_RECEIPT-Kryptozeilen als geschätzte Staking-Rewards übernehmen
+          </label>
+          <div class="preview-table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr><th>Datum</th><th>Wertpapier</th><th>Art</th><th>Stück</th><th>Betrag (€)</th><th>Gebühr (€)</th><th>Steuer/Abzug (€)</th></tr>
+              </thead>
+              <tbody id="import-preview-body"></tbody>
+            </table>
+          </div>
+          <div class="preview-pagination">
+            <button id="btn-preview-prev" class="btn-secondary">Zurück</button>
+            <button id="btn-preview-next" class="btn-secondary">Weiter</button>
+          </div>
+          <div class="row-2 preview-actions">
+            <button id="btn-confirm-import" class="btn-primary">Auswahl lokal speichern</button>
+            <button id="btn-cancel-import" class="btn-secondary">Abbrechen</button>
+          </div>
         </div>
         <div id="import-log" class="import-log"></div>
       </div>
