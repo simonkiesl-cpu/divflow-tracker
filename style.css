@@ -365,3 +365,11 @@ button {
 .preview-actions { margin-top: 12px; }
 .preview-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
 .import-log { white-space: pre-line; }
+
+.preview-pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.preview-pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
