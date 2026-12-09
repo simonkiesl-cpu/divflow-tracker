@@ -273,6 +273,7 @@ function parseCSVText(text, selectedBroker) {
           date,
           ticker,
           type,
+          sourceType: rawType,
           qty: Math.abs(shares),
           amountEur,
           feeEur,
@@ -834,10 +835,14 @@ function renderImportPreview() {
     else ids.add(tx.id);
   }
 
+  const inferredStakingCount = pendingImport.filter((tx) => tx.sourceType === 'FREE_RECEIPT').length;
   summary.textContent =
     `${pendingImport.length} erkannte Buchungen. ${duplicates} davon sind bereits gespeichert oder doppelt in dieser Datei.` +
     (importWarnings.length
       ? ` ${importWarnings.length} weitere Zeilen werden übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 4).join(', ')}).`
+      : '') +
+    (inferredStakingCount
+      ? ` ${inferredStakingCount} FREE_RECEIPT-Kryptozeilen sind als geschätzte Staking-Rewards markiert (Stück × Kurs). Prüfe sie; ein FREE_RECEIPT kann auch ein Depotzugang sein.`
       : '');
 
   for (const tx of pendingImport.slice(0, 25)) {
@@ -845,7 +850,7 @@ function renderImportPreview() {
     for (const value of [
       tx.date,
       tx.ticker,
-      tx.type,
+      tx.sourceType === 'FREE_RECEIPT' ? 'STAKING*' : tx.type,
       Number(tx.qty || 0).toString(),
       new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.amountEur || 0),
       new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.feeEur || 0),
