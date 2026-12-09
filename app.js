@@ -6,6 +6,7 @@ if (window.pdfjsLib) {
 
 const STORAGE_KEY = 'divflow_transactions_v1';
 let transactions = [];
+let importWarnings = [];
 let marketData = { updatedAt: null, fxToEur: { EUR: 1.0, USD: 0.92 }, assets: {} };
 let charts = {};
 
@@ -253,7 +254,7 @@ function parseCSVText(text, selectedBroker) {
       if (type && date && ticker !== 'UNKNOWN') {
         txs.push({ date, ticker, type, qty, amountEur: amount, broker: 'Trade Republic' });
       } else if (!type) {
-        console.warn('[DivFlow] pytr-Buchungstyp übersprungen (noch nicht unterstützt):', field('Typ', 'type'));
+        importWarnings.push(String(field('Typ', 'type') || 'Unbekannter Buchungstyp'));
       }
       continue;
     }
@@ -327,7 +328,7 @@ function parseCSVText(text, selectedBroker) {
       if (type && date && ticker !== 'UNKNOWN') {
         txs.push({ date, ticker, type, qty, amountEur: amount, broker: 'Trade Republic' });
       } else if (!type) {
-        console.warn('[DivFlow] Trade-Republic-Buchungstyp übersprungen (noch nicht unterstützt):', rawType);
+        importWarnings.push(String(rawType || 'Unbekannter Buchungstyp'));
       }
     }
   }
@@ -729,6 +730,7 @@ function setupEventListeners() {
 }
 
 async function handleFiles(fileList) {
+  importWarnings = [];
   const broker = document.getElementById('broker-select').value;
   let allParsed = [];
 
@@ -746,8 +748,11 @@ async function handleFiles(fileList) {
   }
 
   const res = addTransactionsDeduplicated(allParsed);
+  const warningSummary = importWarnings.length
+    ? `\\n${importWarnings.length} Zeilen übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 3).join(', ')}). Diese Buchungstypen unterstützt DivFlow noch nicht.`
+    : '';
   document.getElementById('import-log').textContent =
-    `✓ Import abgeschlossen: ${res.added} neue Transaktionen, ${res.skipped} Dubletten ignoriert.`;
+    `✓ Import abgeschlossen: ${res.added} neue Transaktionen, ${res.skipped} Dubletten ignoriert.${warningSummary}`;
 }
 
 function loadDemoPortfolio() {
