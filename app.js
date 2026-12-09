@@ -272,6 +272,7 @@ function parseCSVText(text, selectedBroker) {
           id: transactionId ? `tr_${transactionId}` : undefined,
           date,
           ticker,
+          name: row.name || ticker,
           type,
           sourceType: rawType,
           qty: Math.abs(shares),
@@ -419,6 +420,7 @@ function calculatePortfolioState(includeStaking) {
     if (!holdings[tx.ticker]) {
       holdings[tx.ticker] = {
         ticker: tx.ticker,
+        name: tx.name || tx.ticker,
         qty: 0,
         costBasisEur: 0,
         receivedDivEur: 0,
@@ -468,7 +470,7 @@ function calculatePortfolioState(includeStaking) {
     if (h.qty <= 0.000001) continue;
 
     const mInfo = marketData.assets[ticker] || {
-      name: ticker,
+      name: h.name || ticker,
       type: ticker.includes('-EUR') ? 'crypto' : 'stock',
       priceEur: h.costBasisEur / h.qty,
       lastDividendEur: 0,
@@ -849,7 +851,7 @@ function renderImportPreview() {
     const row = document.createElement('tr');
     for (const value of [
       tx.date,
-      tx.ticker,
+      tx.name ? `${tx.name} (${tx.ticker})` : tx.ticker,
       tx.sourceType === 'FREE_RECEIPT' ? 'STAKING*' : tx.type,
       Number(tx.qty || 0).toString(),
       new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.amountEur || 0),
