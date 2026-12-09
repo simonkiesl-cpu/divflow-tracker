@@ -7,6 +7,7 @@ if (window.pdfjsLib) {
 const STORAGE_KEY = 'divflow_transactions_v1';
 let transactions = [];
 let importWarnings = [];
+let pendingImport = [];
 let marketData = { updatedAt: null, fxToEur: { EUR: 1.0, USD: 0.92 }, assets: {} };
 let charts = {};
 
@@ -183,7 +184,10 @@ function parseCSVLine(line, delimiter = ',') {
   let inQuotes = false;
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
-    if (ch === '"') {
+    if (ch === '"' && inQuotes && line[i + 1] === '"') {
+      cur += '"';
+      i++;
+    } else if (ch === '"') {
       inQuotes = !inQuotes;
     } else if (ch === delimiter && !inQuotes) {
       result.push(cur.trim());
@@ -204,7 +208,8 @@ function parseCSVText(text, selectedBroker) {
   let headerIdx = lines.findIndex((l) =>
     l.includes('Action,Time,ISIN') || // Trading 212
     l.includes('Timestamp,Transaction Type') || // Coinbase
-    l.includes('date;type;isin') || l.includes('Datum') // pytr
+    l.includes('date;type;isin') || l.includes('Datum') ||
+    (l.includes('transaction_id') && l.includes('symbol') && l.includes('amount')) // Trade Republic exports
   );
   if (headerIdx === -1) headerIdx = 0;
 
@@ -216,6 +221,56 @@ function parseCSVText(text, selectedBroker) {
     const cols = parseCSVLine(lines[i], delimiter);
     const row = {};
     headers.forEach((h, idx) => (row[h] = cols[idx] || ''));
+
+    // Trade Republic app CSV (native transaction export)
+    const isNativeTradeRepublic =
+      headers.includes('datetime') && headers.includes('date') &&
+      headers.includes('transaction_id') && headers.includes('type') &&
+      headers.includes('symbol') && headers.includes('amount');
+    if (isNativeTradeRepublic) {
+      const parseNumber = (value) => {
+        const parsed = Number(String(value || '').trim());
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+      const rawType = String(row.type || '').trim().toUpperCase();
+      const date = String(row.date || row.datetime || '').slice(0, 10);
+      const ticker = resolveTicker(row.symbol);
+      const signedAmount = parseNumber(row.amount);
+      const fee = parseNumber(row.fee);
+      const shares = parseNumber(row.shares);
+      let type = null;
+      let amountEur = 0;
+
+      if (rawType === 'BUY') {
+        type = 'BUY';
+        amountEur = Math.abs(signedAmount) + Math.abs(fee);
+      } else if (rawType === 'SELL') {
+        type = 'SELL';
+        amountEur = Math.abs(signedAmount);
+      } else if (rawType === 'DIVIDEND') {
+        type = 'DIVIDEND';
+        // amount is the gross dividend in the payout currency; preserve negative corrections.
+        amountEur = convertToEur(signedAmount, row.currency || 'EUR');
+      }
+
+      if (type && date && ticker !== 'UNKNOWN') {
+        const transactionId = String(row.transaction_id || '').trim();
+        txs.push({
+          id: transactionId ? `tr_${transactionId}` : undefined,
+          date,
+          ticker,
+          type,
+          qty: Math.abs(shares),
+          amountEur,
+          broker: 'Trade Republic'
+        });
+      } else if (!type) {
+        importWarnings.push(rawType || 'Unbekannter Buchungstyp');
+      } else {
+        importWarnings.push(`${rawType}: fehlendes Datum oder Wertpapier`);
+      }
+      continue;
+    }
 
     // 0. pytr Export (deutsche oder englische Spalten)
     const isPytrExport =
@@ -678,6 +733,16 @@ function setupEventListeners() {
     handleFiles(e.dataTransfer.files);
   });
   fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+  document.getElementById('btn-confirm-import').addEventListener('click', () => {
+    const res = addTransactionsDeduplicated(pendingImport);
+    const warningSummary = importWarnings.length
+      ? ` ${importWarnings.length} nicht unterstützte Zeilen wurden übersprungen.`
+      : '';
+    document.getElementById('import-log').textContent =
+      `Import abgeschlossen: ${res.added} neu, ${res.skipped} Dubletten übersprungen.${warningSummary}`;
+    cancelImportPreview();
+  });
+  document.getElementById('btn-cancel-import').addEventListener('click', cancelImportPreview);
 
   // Manuelle Transaktion
   document.getElementById('manual-tx-form').addEventListener('submit', (e) => {
@@ -729,30 +794,80 @@ function setupEventListeners() {
   });
 }
 
-async function handleFiles(fileList) {
-  importWarnings = [];
-  const broker = document.getElementById('broker-select').value;
-  let allParsed = [];
+function renderImportPreview() {
+  const panel = document.getElementById('import-preview');
+  const body = document.getElementById('import-preview-body');
+  const summary = document.getElementById('import-preview-summary');
+  body.replaceChildren();
 
-  for (const file of fileList) {
-    if (file.name.toLowerCase().endsWith('.pdf')) {
-      const pdfTxs = await parseTradeRepublicPDF(file);
-      allParsed.push(...pdfTxs);
-    } else if (file.name.toLowerCase().endsWith('.json')) {
-      const jsonTxs = JSON.parse(await file.text());
-      allParsed.push(...jsonTxs);
-    } else {
-      const csvTxs = parseCSVText(await file.text(), broker);
-      allParsed.push(...csvTxs);
-    }
+  const ids = new Set(transactions.map((tx) => tx.id || generateTxHash(tx)));
+  let duplicates = 0;
+  for (const tx of pendingImport) {
+    tx.id = tx.id || generateTxHash(tx);
+    if (ids.has(tx.id)) duplicates++;
+    else ids.add(tx.id);
   }
 
-  const res = addTransactionsDeduplicated(allParsed);
-  const warningSummary = importWarnings.length
-    ? `\n${importWarnings.length} Zeilen übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 3).join(', ')}). Diese Buchungstypen unterstützt DivFlow noch nicht.`
-    : '';
-  document.getElementById('import-log').textContent =
-    `✓ Import abgeschlossen: ${res.added} neue Transaktionen, ${res.skipped} Dubletten ignoriert.${warningSummary}`;
+  summary.textContent =
+    `${pendingImport.length} erkannte Buchungen. ${duplicates} davon sind bereits gespeichert oder doppelt in dieser Datei.` +
+    (importWarnings.length
+      ? ` ${importWarnings.length} weitere Zeilen werden übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 4).join(', ')}).`
+      : '');
+
+  for (const tx of pendingImport.slice(0, 25)) {
+    const row = document.createElement('tr');
+    for (const value of [
+      tx.date,
+      tx.ticker,
+      tx.type,
+      Number(tx.qty || 0).toString(),
+      new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(tx.amountEur || 0)
+    ]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+  }
+
+  document.getElementById('import-preview-count').textContent =
+    pendingImport.length > 25 ? `Erste 25 von ${pendingImport.length} Buchungen` : `${pendingImport.length} Buchungen`;
+  document.getElementById('btn-confirm-import').disabled = pendingImport.length === 0;
+  panel.hidden = false;
+}
+
+function cancelImportPreview() {
+  pendingImport = [];
+  document.getElementById('file-input').value = '';
+  document.getElementById('import-preview').hidden = true;
+}
+
+async function handleFiles(fileList) {
+  importWarnings = [];
+  pendingImport = [];
+  const broker = document.getElementById('broker-select').value;
+  const allParsed = [];
+
+  try {
+    for (const file of fileList) {
+      if (file.name.toLowerCase().endsWith('.pdf')) {
+        allParsed.push(...await parseTradeRepublicPDF(file));
+      } else if (file.name.toLowerCase().endsWith('.json')) {
+        const jsonTxs = JSON.parse(await file.text());
+        if (!Array.isArray(jsonTxs)) throw new Error(`${file.name}: JSON muss ein Array enthalten.`);
+        allParsed.push(...jsonTxs);
+      } else {
+        allParsed.push(...parseCSVText(await file.text(), broker));
+      }
+    }
+
+    pendingImport = allParsed;
+    renderImportPreview();
+    document.getElementById('import-log').textContent = '';
+  } catch (error) {
+    document.getElementById('import-log').textContent =
+      `Import-Vorschau konnte nicht erstellt werden: ${error.message || error}`;
+  }
 }
 
 function loadDemoPortfolio() {
