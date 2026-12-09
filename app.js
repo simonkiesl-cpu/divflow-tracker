@@ -8,6 +8,8 @@ const STORAGE_KEY = 'divflow_transactions_v1';
 let transactions = [];
 let importWarnings = [];
 let pendingImport = [];
+let importPreviewPage = 0;
+const IMPORT_PREVIEW_PAGE_SIZE = 25;
 let marketData = { updatedAt: null, fxToEur: { EUR: 1.0, USD: 0.92 }, assets: {} };
 let charts = {};
 
@@ -772,6 +774,14 @@ function setupEventListeners() {
     cancelImportPreview();
   });
   document.getElementById('btn-cancel-import').addEventListener('click', cancelImportPreview);
+  document.getElementById('btn-preview-prev').addEventListener('click', () => {
+    importPreviewPage = Math.max(0, importPreviewPage - 1);
+    renderImportPreview();
+  });
+  document.getElementById('btn-preview-next').addEventListener('click', () => {
+    importPreviewPage += 1;
+    renderImportPreview();
+  });
 
   // Manuelle Transaktion
   document.getElementById('manual-tx-form').addEventListener('submit', (e) => {
@@ -828,6 +838,8 @@ function renderImportPreview() {
   const body = document.getElementById('import-preview-body');
   const summary = document.getElementById('import-preview-summary');
   body.replaceChildren();
+  const pageCount = Math.max(1, Math.ceil(pendingImport.length / IMPORT_PREVIEW_PAGE_SIZE));
+  importPreviewPage = Math.min(importPreviewPage, pageCount - 1);
 
   const ids = new Set(transactions.map((tx) => tx.id || generateTxHash(tx)));
   let duplicates = 0;
@@ -847,7 +859,8 @@ function renderImportPreview() {
       ? ` ${inferredStakingCount} FREE_RECEIPT-Kryptozeilen sind als geschätzte Staking-Rewards markiert (Stück × Kurs). Prüfe sie; ein FREE_RECEIPT kann auch ein Depotzugang sein.`
       : '');
 
-  for (const tx of pendingImport.slice(0, 25)) {
+  const pageStart = importPreviewPage * IMPORT_PREVIEW_PAGE_SIZE;
+  for (const tx of pendingImport.slice(pageStart, pageStart + IMPORT_PREVIEW_PAGE_SIZE)) {
     const row = document.createElement('tr');
     for (const value of [
       tx.date,
@@ -866,13 +879,16 @@ function renderImportPreview() {
   }
 
   document.getElementById('import-preview-count').textContent =
-    pendingImport.length > 25 ? `Erste 25 von ${pendingImport.length} Buchungen` : `${pendingImport.length} Buchungen`;
+    `Seite ${importPreviewPage + 1} von ${pageCount} · ${pendingImport.length} Buchungen`;
+  document.getElementById('btn-preview-prev').disabled = importPreviewPage === 0;
+  document.getElementById('btn-preview-next').disabled = importPreviewPage >= pageCount - 1;
   document.getElementById('btn-confirm-import').disabled = pendingImport.length === 0;
   panel.hidden = false;
 }
 
 function cancelImportPreview() {
   pendingImport = [];
+  importPreviewPage = 0;
   document.getElementById('file-input').value = '';
   document.getElementById('import-preview').hidden = true;
 }
@@ -897,6 +913,7 @@ async function handleFiles(fileList) {
     }
 
     pendingImport = allParsed;
+    importPreviewPage = 0;
     renderImportPreview();
     document.getElementById('import-log').textContent = '';
   } catch (error) {
