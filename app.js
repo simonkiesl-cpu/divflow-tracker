@@ -749,7 +749,7 @@ async function handleFiles(fileList) {
 
   const res = addTransactionsDeduplicated(allParsed);
   const warningSummary = importWarnings.length
-    ? `\\n${importWarnings.length} Zeilen übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 3).join(', ')}). Diese Buchungstypen unterstützt DivFlow noch nicht.`
+    ? `\n${importWarnings.length} Zeilen übersprungen (z. B. ${[...new Set(importWarnings)].slice(0, 3).join(', ')}). Diese Buchungstypen unterstützt DivFlow noch nicht.`
     : '';
   document.getElementById('import-log').textContent =
     `✓ Import abgeschlossen: ${res.added} neue Transaktionen, ${res.skipped} Dubletten ignoriert.${warningSummary}`;
