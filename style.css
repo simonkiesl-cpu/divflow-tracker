@@ -373,3 +373,18 @@ button {
   margin-top: 10px;
 }
 .preview-pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.preview-option[hidden] { display: none; }
+.preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0 14px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+.preview-option input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--accent-green);
+}
