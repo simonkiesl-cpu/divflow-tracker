@@ -329,7 +329,7 @@ button {
   padding: 14px;
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  background: var(--surface-color);
+  background: var(--bg-card);
 }
 .preview-heading {
   display: flex;
@@ -359,7 +359,7 @@ button {
 .preview-table th {
   position: sticky;
   top: 0;
-  background: var(--surface-color);
+  background: var(--bg-card);
   color: var(--text-muted);
 }
 .preview-actions { margin-top: 12px; }
