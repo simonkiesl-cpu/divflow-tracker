@@ -103,6 +103,9 @@ function resolveTicker(identifier) {
   if (!identifier) return 'UNKNOWN';
   const clean = identifier.trim().toUpperCase();
   if (marketData.assets[clean]) return marketData.assets[clean].ticker;
+  const marketMatch = Object.entries(marketData.assets)
+    .find(([key, asset]) => key.toUpperCase() === clean || String(asset.isin || '').toUpperCase() === clean);
+  if (marketMatch) return marketMatch[1].ticker || marketMatch[0];
   if (ISIN_TO_TICKER[clean]) return ISIN_TO_TICKER[clean];
   // Krypto-Kürzel auf EUR-Paar mappen
   if (['BTC', 'ETH', 'SOL', 'ADA', 'DOT'].includes(clean)) return `${clean}-EUR`;
