@@ -216,6 +216,48 @@ function parseCSVText(text, selectedBroker) {
     const row = {};
     headers.forEach((h, idx) => (row[h] = cols[idx] || ''));
 
+    // 0. pytr Export (deutsche oder englische Spalten)
+    const isPytrExport =
+      (headers.includes('Datum') && headers.includes('Typ') && headers.includes('Wert')) ||
+      (headers.includes('date') && headers.includes('type') && headers.includes('value') &&
+       (headers.includes('isin') || headers.includes('shares')));
+    if (isPytrExport) {
+      const field = (...names) => {
+        for (const name of names) {
+          if (Object.prototype.hasOwnProperty.call(row, name) && row[name] !== '') return row[name];
+        }
+        return '';
+      };
+      const parsePytrNumber = (value) => {
+        let cleaned = String(value || '').trim().replace(/[€\\s]/g, '');
+        if (cleaned.includes(',')) cleaned = cleaned.replace(/\\./g, '').replace(',', '.');
+        const parsed = Number(cleaned);
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+
+      const date = String(field('Datum', 'date')).slice(0, 10);
+      const label = String(field('Typ', 'type')).normalize('NFD')
+        .replace(/[\\u0300-\\u036f]/g, '').trim().toLowerCase();
+      const isin = field('ISIN', 'isin');
+      const ticker = resolveTicker(isin || field('Ticker-Symbol', 'ticker'));
+      const qty = Math.abs(parsePytrNumber(field('Stück', 'shares')));
+      const amount = Math.abs(parsePytrNumber(field('Wert', 'value')));
+      let type = null;
+
+      if (['kauf', 'buy'].includes(label)) type = 'BUY';
+      else if (['verkauf', 'sell'].includes(label)) type = 'SELL';
+      else if (['dividende', 'ausschuttung', 'dividend'].includes(label)) type = 'DIVIDEND';
+
+      // pytr exportiert auch Steuern, Gebühren, Einlagen und Umbuchungen.
+      // DivFlow kann diese Typen aktuell nicht korrekt verbuchen; nie als Kauf umdeuten.
+      if (type && date && ticker !== 'UNKNOWN') {
+        txs.push({ date, ticker, type, qty, amountEur: amount, broker: 'Trade Republic' });
+      } else if (!type) {
+        console.warn('[DivFlow] pytr-Buchungstyp übersprungen (noch nicht unterstützt):', field('Typ', 'type'));
+      }
+      continue;
+    }
+
     // 1. Trading 212 Format
     if (headers.includes('Action') && headers.includes('Ticker')) {
       const action = row['Action'].toLowerCase();
@@ -277,12 +319,15 @@ function parseCSVText(text, selectedBroker) {
       const qty = Math.abs(parseFloat((row['shares'] || row['Stück'] || '0').replace(',', '.')));
       const amount = Math.abs(parseFloat((row['amount'] || row['Betrag'] || '0').replace(',', '.')));
 
-      let type = 'BUY';
+      let type = null;
       if (rawType.includes('div') || rawType.includes('aussch')) type = 'DIVIDEND';
       else if (rawType.includes('sell') || rawType.includes('verkauf')) type = 'SELL';
+      else if (rawType.includes('buy') || rawType.includes('kauf')) type = 'BUY';
 
-      if (date && ticker !== 'UNKNOWN') {
+      if (type && date && ticker !== 'UNKNOWN') {
         txs.push({ date, ticker, type, qty, amountEur: amount, broker: 'Trade Republic' });
+      } else if (!type) {
+        console.warn('[DivFlow] Trade-Republic-Buchungstyp übersprungen (noch nicht unterstützt):', rawType);
       }
     }
   }
