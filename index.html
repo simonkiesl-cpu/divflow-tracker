@@ -143,6 +143,24 @@
       </div>
 
       <div class="card">
+        <h3>Dividenden lokal korrigieren</h3>
+        <p class="muted">Diese Einstellungen bleiben auf diesem Gerät. Ordne optional einen Yahoo-Ticker zu, der bereits in den Marktdaten enthalten ist, und trage bei Bedarf die erwartete Brutto-Jahresdividende je Anteil in EUR ein. Der Betrag überschreibt die Yahoo-Prognose; leer bedeutet Yahoo verwenden. Mit 0 EUR kannst du eine nicht ausschüttende Position festlegen.</p>
+        <div class="form-group">
+          <label for="dividend-position-select">Position</label>
+          <select id="dividend-position-select" class="input-field"></select>
+          <label for="dividend-yahoo-ticker">Yahoo-Ticker (optional, z. B. ABC.DE)</label>
+          <input type="text" id="dividend-yahoo-ticker" class="input-field" placeholder="Yahoo-Ticker" autocomplete="off" />
+          <label for="dividend-annual-per-share">Jahresdividende brutto je Anteil in EUR (optional)</label>
+          <input type="number" id="dividend-annual-per-share" class="input-field" min="0" step="any" placeholder="z. B. 1,20" inputmode="decimal" />
+        </div>
+        <div class="row-2">
+          <button id="btn-save-dividend-settings" class="btn-primary">Lokal speichern</button>
+          <button id="btn-reset-dividend-settings" class="btn-secondary">Korrektur entfernen</button>
+        </div>
+        <p id="dividend-settings-status" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
         <h3>Manuelle Transaktion hinzufügen</h3>
         <form id="manual-tx-form" class="manual-form">
           <input type="text" id="tx-ticker" placeholder="Ticker (z.B. AAPL, O, ETH-EUR)" class="input-field" required />

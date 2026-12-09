@@ -388,3 +388,6 @@ button {
   margin-top: 3px;
   accent-color: var(--accent-green);
 }
+/* Local dividend settings */
+#dividend-settings-status { margin-top: 10px; }
+#btn-save-dividend-settings { margin-bottom: 10px; }
