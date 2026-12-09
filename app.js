@@ -230,15 +230,15 @@ function parseCSVText(text, selectedBroker) {
         return '';
       };
       const parsePytrNumber = (value) => {
-        let cleaned = String(value || '').trim().replace(/[€\\s]/g, '');
-        if (cleaned.includes(',')) cleaned = cleaned.replace(/\\./g, '').replace(',', '.');
+        let cleaned = String(value || '').trim().replace(/[€\s]/g, '');
+        if (cleaned.includes(',')) cleaned = cleaned.replace(/\./g, '').replace(',', '.');
         const parsed = Number(cleaned);
         return Number.isFinite(parsed) ? parsed : 0;
       };
 
       const date = String(field('Datum', 'date')).slice(0, 10);
       const label = String(field('Typ', 'type')).normalize('NFD')
-        .replace(/[\\u0300-\\u036f]/g, '').trim().toLowerCase();
+        .replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
       const isin = field('ISIN', 'isin');
       const ticker = resolveTicker(isin || field('Ticker-Symbol', 'ticker'));
       const qty = Math.abs(parsePytrNumber(field('Stück', 'shares')));
