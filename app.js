@@ -5,6 +5,8 @@ if (window.pdfjsLib) {
 }
 
 const STORAGE_KEY = 'divflow_transactions_v1';
+const DIVIDEND_OVERRIDES_KEY = 'divflow_dividend_overrides_v1';
+let dividendOverrides = {};
 let transactions = [];
 let importWarnings = [];
 let pendingImport = [];
@@ -28,6 +30,7 @@ const ISIN_TO_TICKER = {
 document.addEventListener('DOMContentLoaded', async () => {
   registerServiceWorker();
   loadLocalTransactions();
+  loadLocalDividendOverrides();
   setupNavigation();
   setupEventListeners();
   await fetchMarketData();
@@ -51,6 +54,19 @@ function loadLocalTransactions() {
 
 function saveLocalTransactions() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+}
+
+function loadLocalDividendOverrides() {
+  try {
+    const raw = localStorage.getItem(DIVIDEND_OVERRIDES_KEY);
+    dividendOverrides = raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    dividendOverrides = {};
+  }
+}
+
+function saveLocalDividendOverrides() {
+  localStorage.setItem(DIVIDEND_OVERRIDES_KEY, JSON.stringify(dividendOverrides));
 }
 
 async function fetchMarketData() {
@@ -296,8 +312,7 @@ function parseCSVText(text, selectedBroker) {
       (headers.includes('Datum') && headers.includes('Typ') && headers.includes('Wert')) ||
       (headers.includes('date') && headers.includes('type') && headers.includes('value') &&
        (headers.includes('isin') || headers.includes('shares')));
-    if (isPytrExport) {
-      const field = (...names) => {
+    if (isPytrExport) {      const field = (...names) => {
         for (const name of names) {
           if (Object.prototype.hasOwnProperty.call(row, name) && row[name] !== '') return row[name];
         }
@@ -471,7 +486,11 @@ function calculatePortfolioState(includeStaking) {
   for (const [ticker, h] of Object.entries(holdings)) {
     if (h.qty <= 0.000001) continue;
 
-    const mInfo = marketData.assets[ticker] || {
+    const localOverride = dividendOverrides[ticker] || {};
+    const mappedInfo = localOverride.yahooTicker
+      ? marketData.assets[String(localOverride.yahooTicker).trim().toUpperCase()]
+      : null;
+    const mInfo = marketData.assets[ticker] || mappedInfo || {
       name: h.name || ticker,
       type: ticker.includes('-EUR') ? 'crypto' : 'stock',
       priceEur: h.costBasisEur / h.qty,
@@ -489,7 +508,9 @@ function calculatePortfolioState(includeStaking) {
     let annualAssetCashflow = 0;
     const isCrypto = mInfo.type === 'crypto';
 
-    if (!isCrypto && mInfo.lastDividendEur > 0 && mInfo.frequency > 0) {
+    if (!isCrypto && localOverride.annualDividendEur !== null && localOverride.annualDividendEur !== undefined && Number.isFinite(Number(localOverride.annualDividendEur))) {
+      annualAssetCashflow = h.qty * Number(localOverride.annualDividendEur);
+    } else if (!isCrypto && mInfo.lastDividendEur > 0 && mInfo.frequency > 0) {
       annualAssetCashflow = h.qty * mInfo.lastDividendEur * mInfo.frequency;
     } else if (isCrypto && includeStaking && mInfo.stakingApy > 0) {
       annualAssetCashflow = currentValueEur * (mInfo.stakingApy / 100);
@@ -596,6 +617,7 @@ function renderAll() {
 
   renderCalendar(state.calendarEvents);
   renderPositions(state.activePositions);
+  renderDividendSettings(state.activePositions);
   renderCharts(state, includeStaking);
 }
 
@@ -617,6 +639,75 @@ function renderCalendar(events) {
       </div>
     </div>
   `).join('');
+}
+
+
+function renderDividendSettings(positions) {
+  const select = document.getElementById('dividend-position-select');
+  const tickerInput = document.getElementById('dividend-yahoo-ticker');
+  const annualInput = document.getElementById('dividend-annual-per-share');
+  const status = document.getElementById('dividend-settings-status');
+  const previous = select.value;
+  select.replaceChildren();
+
+  if (positions.length === 0) {
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = 'Noch keine offenen Positionen';
+    select.appendChild(option);
+    select.disabled = true;
+    tickerInput.disabled = true;
+    annualInput.disabled = true;
+    status.textContent = 'Importiere zuerst Positionen. Einstellungen und Transaktionen bleiben auf diesem Gerät.';
+    return;
+  }
+
+  select.disabled = false;
+  tickerInput.disabled = false;
+  annualInput.disabled = false;
+  for (const position of positions) {
+    const option = document.createElement('option');
+    option.value = position.ticker;
+    option.textContent = position.name === position.ticker
+      ? position.ticker
+      : `${position.name} (${position.ticker})`;
+    select.appendChild(option);
+  }
+  select.value = positions.some((position) => position.ticker === previous)
+    ? previous
+    : positions[0].ticker;
+  const override = dividendOverrides[select.value] || {};
+  tickerInput.value = override.yahooTicker || '';
+  annualInput.value = override.annualDividendEur !== null && override.annualDividendEur !== undefined && Number.isFinite(Number(override.annualDividendEur))
+    ? override.annualDividendEur
+    : '';
+  status.textContent = 'Leer lassen: Yahoo-Schätzung verwenden. Jahresbetrag wird brutto je Anteil in EUR gespeichert.';
+}
+
+function saveDividendSettings() {
+  const ticker = document.getElementById('dividend-position-select').value;
+  const yahooTicker = document.getElementById('dividend-yahoo-ticker').value.trim().toUpperCase();
+  const annualRaw = document.getElementById('dividend-annual-per-share').value.trim();
+  const status = document.getElementById('dividend-settings-status');
+  if (!ticker) {
+    status.textContent = 'Es gibt noch keine Position zum Bearbeiten.';
+    return;
+  }
+
+  const annualDividendEur = annualRaw === '' ? null : Number(annualRaw);
+  if (annualDividendEur !== null && (!Number.isFinite(annualDividendEur) || annualDividendEur < 0)) {
+    status.textContent = 'Bitte einen gültigen Jahresbetrag ab 0 EUR eingeben.';
+    return;
+  }
+  if (!yahooTicker && annualDividendEur === null) {
+    delete dividendOverrides[ticker];
+    status.textContent = 'Lokale Korrektur entfernt; Yahoo-Werte werden wieder verwendet.';
+  } else {
+    dividendOverrides[ticker] = { yahooTicker, annualDividendEur };
+    status.textContent = 'Dividenden-Einstellung nur auf diesem Gerät gespeichert.';
+  }
+  saveLocalDividendOverrides();
+  renderAll();
 }
 
 function renderPositions(positions) {
@@ -647,8 +738,7 @@ function renderCharts(state, includeStaking) {
   const forecastLabels = Array.from({ length: 12 }, (_, i) => monthNames[(nowMonth + i) % 12]);
 
   // 1. 12-Monats Prognose Chart
-  if (charts.forecast) charts.forecast.destroy();
-  charts.forecast = new Chart(document.getElementById('chart-forecast'), {
+  if (charts.forecast) charts.forecast.destroy();  charts.forecast = new Chart(document.getElementById('chart-forecast'), {
     type: 'bar',
     data: {
       labels: forecastLabels,
@@ -751,6 +841,18 @@ function setupNavigation() {
 
 function setupEventListeners() {
   document.getElementById('toggle-staking').addEventListener('change', renderAll);
+  document.getElementById('dividend-position-select').addEventListener('change', () => {
+    const positions = calculatePortfolioState(document.getElementById('toggle-staking').checked).activePositions;
+    renderDividendSettings(positions);
+  });
+  document.getElementById('btn-save-dividend-settings').addEventListener('click', saveDividendSettings);
+  document.getElementById('btn-reset-dividend-settings').addEventListener('click', () => {
+    const ticker = document.getElementById('dividend-position-select').value;
+    if (!ticker || !dividendOverrides[ticker]) return;
+    delete dividendOverrides[ticker];
+    saveLocalDividendOverrides();
+    renderAll();
+  });
 
   // Drag & Drop / File Upload
   const dropZone = document.getElementById('drop-zone');
@@ -805,7 +907,8 @@ function setupEventListeners() {
 
   // JSON Backup Export
   document.getElementById('btn-export-json').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(transactions, null, 2)], { type: 'application/json' });
+    const backup = { version: 2, transactions, dividendOverrides };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -820,8 +923,14 @@ function setupEventListeners() {
     const file = e.target.files[0];
     if (!file) return;
     const imported = JSON.parse(await file.text());
-    const res = addTransactionsDeduplicated(imported);
-    document.getElementById('import-log').textContent = `Backup wiederhergestellt: ${res.added} importiert, ${res.skipped} Dubletten übersprungen.`;
+    const importedTransactions = Array.isArray(imported) ? imported : imported.transactions;
+    if (!Array.isArray(importedTransactions)) throw new Error('Backup enthält keine gültige Transaktionsliste.');
+    if (!Array.isArray(imported) && imported.dividendOverrides && typeof imported.dividendOverrides === 'object') {
+      dividendOverrides = { ...dividendOverrides, ...imported.dividendOverrides };
+      saveLocalDividendOverrides();
+    }
+    const res = addTransactionsDeduplicated(importedTransactions);
+    document.getElementById('import-log').textContent = `Backup wiederhergestellt: ${res.added} importiert, ${res.skipped} Dubletten übersprungen; lokale Dividendeneinstellungen übernommen.`;
   });
 
   // Demo-Daten laden
