@@ -854,6 +854,7 @@ function renderImportPreview() {
   }
 
   const inferredStakingCount = pendingImport.filter((tx) => tx.sourceType === 'FREE_RECEIPT').length;
+  document.getElementById('include-free-receipts-option').hidden = inferredStakingCount === 0;
   summary.textContent =
     `${pendingImport.length} erkannte Buchungen. ${duplicates} davon sind bereits gespeichert oder doppelt in dieser Datei.` +
     (importWarnings.length
@@ -893,6 +894,7 @@ function renderImportPreview() {
 function cancelImportPreview() {
   pendingImport = [];
   importPreviewPage = 0;
+  document.getElementById('include-free-receipts').checked = false;
   document.getElementById('file-input').value = '';
   document.getElementById('import-preview').hidden = true;
 }
