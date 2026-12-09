@@ -320,3 +320,48 @@ button {
 }
 
 .nav-icon { font-size: 1.25rem; }
+
+
+/* Import review */
+.import-preview[hidden] { display: none; }
+.import-preview {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+.preview-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.preview-heading h3 { margin: 0; }
+.preview-table-wrap {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.preview-table th,
+.preview-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+.preview-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-color);
+  color: var(--text-muted);
+}
+.preview-actions { margin-top: 12px; }
+.preview-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.import-log { white-space: pre-line; }
