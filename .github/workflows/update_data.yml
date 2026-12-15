@@ -28,6 +28,7 @@ jobs:
       - name: Marktdaten & Dividenden aktualisieren
         run: |
           python scripts/update_market_data.py
+          python -c 'import json; json.load(open("market_data.json", encoding="utf-8"), parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))'
 
       - name: Änderungen committen und pushen
         run: |
