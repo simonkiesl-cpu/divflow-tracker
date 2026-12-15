@@ -152,6 +152,8 @@ def main():
             try:
                 dividends = ticker.dividends
                 if dividends is not None:
+                    if dividends.empty and old.get("dividendHistory"):
+                        raise ValueError("Yahoo lieferte eine leere Reihe; bisherige Historie bleibt erhalten.")
                     history_fetched = True
                     cutoff = datetime.date.today() - datetime.timedelta(days=365 * DIVIDEND_HISTORY_YEARS)
                     dividend_events = []
