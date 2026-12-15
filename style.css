@@ -391,3 +391,17 @@ button {
 /* Local dividend settings */
 #dividend-settings-status { margin-top: 10px; }
 #btn-save-dividend-settings { margin-bottom: 10px; }
+
+.dividend-history-details {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.dividend-history-details summary {
+  cursor: pointer;
+  color: var(--accent-blue);
+}
+.dividend-history-details .item-meta {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.5;
+}
