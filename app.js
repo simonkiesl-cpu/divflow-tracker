@@ -78,7 +78,7 @@ async function fetchMarketData() {
     document.getElementById('market-status').textContent =
       `Kurse: ${dt.toLocaleDateString('de-DE')} ${dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`;
   } catch (e) {
-    document.getElementById('market-status').textContent = 'Offline / Demo-Kurse aktiv';
+    document.getElementById('market-status').textContent = 'Marktdaten nicht verfügbar – Prognose eingeschränkt';
   }
 }
 
@@ -500,19 +500,53 @@ function calculatePortfolioState(includeStaking) {
       stakingApy: 0
     };
 
-    const currentValueEur = h.qty * mInfo.priceEur;
+    const marketPriceEur = Number(mInfo.priceEur);
+    const currentPriceEur = Number.isFinite(marketPriceEur) && marketPriceEur > 0
+      ? marketPriceEur
+      : h.costBasisEur / h.qty;
+    const currentValueEur = h.qty * currentPriceEur;
     totalValueEur += currentValueEur;
     totalInvestedEur += h.costBasisEur;
 
-    // Jährliche Brutto-Prognose (Dividende oder optional Staking)
+    // Dividendengrundlage: lokale Eingabe > gemeldete Jahresrate > 12-Monats-Summe > alter Rhythmus-Fallback.
+    const dividendHistory = Array.isArray(mInfo.dividendHistory) ? mInfo.dividendHistory : [];
+    const dividendHistoryAvailable = mInfo.dividendHistoryAvailable === true;
+    const cutoffDate = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const trailingDividendPerShareEur = dividendHistoryAvailable
+      ? dividendHistory.reduce((sum, event) => {
+          if (!event.date || event.date < cutoffDate) return sum;
+          const amount = Number(event.amount);
+          const fx = Number(marketData.fxToEur[event.currency] ?? 1);
+          return Number.isFinite(amount) && Number.isFinite(fx) ? sum + amount * fx : sum;
+        }, 0)
+      : null;
+    const reportedAnnualDividendEur = Number(mInfo.reportedAnnualDividendEur);
+    const hasReportedAnnualRate = Number.isFinite(reportedAnnualDividendEur) && reportedAnnualDividendEur > 0;
+    const hasLocalAnnualRate = localOverride.annualDividendEur !== null && localOverride.annualDividendEur !== undefined && Number.isFinite(Number(localOverride.annualDividendEur));
+    const legacyAnnualDividendEur = Number(mInfo.lastDividendEur) > 0 && Number(mInfo.frequency) > 0
+      ? Number(mInfo.lastDividendEur) * Number(mInfo.frequency)
+      : 0;
+    let annualDividendPerShareEur = 0;
+    let dividendDataStatus = 'Keine Yahoo-Daten';
+    if (hasLocalAnnualRate) {
+      annualDividendPerShareEur = Number(localOverride.annualDividendEur);
+      dividendDataStatus = 'Lokal manuell';
+    } else if (hasReportedAnnualRate) {
+      annualDividendPerShareEur = reportedAnnualDividendEur;
+      dividendDataStatus = 'Yahoo-Jahresrate';
+    } else if (dividendHistoryAvailable) {
+      annualDividendPerShareEur = trailingDividendPerShareEur;
+      dividendDataStatus = 'Yahoo-Historie, letzte 12 Monate';
+    } else if (legacyAnnualDividendEur > 0) {
+      annualDividendPerShareEur = legacyAnnualDividendEur;
+      dividendDataStatus = 'Yahoo-Schätzung aus letzter Zahlung';
+    }
+
     let annualAssetCashflow = 0;
     const isCrypto = mInfo.type === 'crypto';
-
-    if (!isCrypto && localOverride.annualDividendEur !== null && localOverride.annualDividendEur !== undefined && Number.isFinite(Number(localOverride.annualDividendEur))) {
-      annualAssetCashflow = h.qty * Number(localOverride.annualDividendEur);
-    } else if (!isCrypto && mInfo.lastDividendEur > 0 && mInfo.frequency > 0) {
-      annualAssetCashflow = h.qty * mInfo.lastDividendEur * mInfo.frequency;
-    } else if (isCrypto && includeStaking && mInfo.stakingApy > 0) {
+    if (!isCrypto) {
+      annualAssetCashflow = h.qty * annualDividendPerShareEur;
+    } else if (includeStaking && mInfo.stakingApy > 0) {
       annualAssetCashflow = currentValueEur * (mInfo.stakingApy / 100);
     }
 
@@ -560,8 +594,22 @@ function calculatePortfolioState(includeStaking) {
       type: mInfo.type,
       currentValueEur,
       avgBuyPriceEur: h.costBasisEur / h.qty,
-      currentPriceEur: mInfo.priceEur,
+      currentPriceEur,
       annualCashflowEur: annualAssetCashflow,
+      annualDividendPerShareEur,
+      trailingDividendPerShareEur,
+      dividendDataStatus,
+      dividendHistoryAvailable,
+      dividendHistoryByYear: dividendHistoryAvailable
+        ? Object.entries(dividendHistory.reduce((totals, event) => {
+            if (!event.date) return totals;
+            const year = event.date.slice(0, 4);
+            const amount = Number(event.amount);
+            const fx = Number(marketData.fxToEur[event.currency] ?? 1);
+            if (Number.isFinite(amount) && Number.isFinite(fx)) totals[year] = (totals[year] || 0) + amount * fx;
+            return totals;
+          }, {})).sort(([yearA], [yearB]) => yearA.localeCompare(yearB)).slice(-5)
+        : [],
       yoc,
       currentYield,
       nextExDate: mInfo.exDividendDate
@@ -716,12 +764,18 @@ function renderPositions(positions) {
     container.innerHTML = `<div class="card muted">Noch keine Positionen vorhanden. Gehe auf <strong>Import</strong> oder lade das Demo-Portfolio.</div>`;
     return;
   }
-  container.innerHTML = positions.map((p) => `
+  container.innerHTML = positions.map((p) => {
+    const historyMarkup = p.dividendHistoryByYear.length
+      ? `<details class="dividend-history-details"><summary>Yahoo-Historie je Anteil</summary><span class="item-meta">${p.dividendHistoryByYear.map(([year, amount]) => `${year}: ${fmtEur(amount)}`).join(' · ')} · zum aktuellen Wechselkurs umgerechnet</span></details>`
+      : `<span class="item-meta">Yahoo-Historie: ${p.dividendHistoryAvailable ? 'keine Ausschüttungen erfasst' : 'nicht verfügbar'}</span>`;
+    return `
     <div class="list-item">
       <div class="item-left">
         <span class="item-title">${p.name}</span>
         <span class="item-meta">${p.qty.toFixed(p.type === 'crypto' ? 4 : 2)} Stk. • Ø ${fmtEur(p.avgBuyPriceEur)}</span>
         <span class="item-meta">YoC: <strong class="accent-green">${p.yoc.toFixed(2)}%</strong> (Aktuell: ${p.currentYield.toFixed(2)}%)</span>
+        <span class="item-meta">Dividende je Anteil/J: ${fmtEur(p.annualDividendPerShareEur)} · ${p.dividendDataStatus}</span>
+        ${historyMarkup}
       </div>
       <div class="item-right">
         <span class="item-title">${fmtEur(p.currentValueEur)}</span>
@@ -729,7 +783,8 @@ function renderPositions(positions) {
         ${p.type === 'crypto' ? '<span class="badge badge-staking">Staking</span>' : ''}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function renderCharts(state, includeStaking) {
