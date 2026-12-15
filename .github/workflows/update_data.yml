@@ -1,39 +1,22 @@
-name: Update Market & Dividend Data
+name: Validate Public Ticker List
 
 on:
-  schedule:
-    # Läuft um 06:30 UTC (07:30/08:30 DE) und 18:30 UTC (19:30/20:30 DE)
-    - cron: '30 6,18 * * *'
-  workflow_dispatch: # Ermöglicht manuellen Start im GitHub-Tab "Actions"
+  pull_request:
+    paths:
+      - 'scripts/tickers.json'
+      - '.github/workflows/update_data.yml'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  update-data:
+  validate-tickers:
     runs-on: ubuntu-latest
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
-
-      - name: Python 3.11 einrichten
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Abhängigkeiten installieren
-        run: |
-          pip install yfinance pandas requests
-
-      - name: Marktdaten & Dividenden aktualisieren
-        run: |
-          python scripts/update_market_data.py
-          python -c 'import json; json.load(open("market_data.json", encoding="utf-8"), parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))'
-
-      - name: Änderungen committen und pushen
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "Market Data Bot"
-          git add market_data.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update market & dividend data [skip ci]"
-          git push
+      - name: Ticker-Konfiguration als JSON validieren
+        run: python -c 'import json; d=json.load(open("scripts/tickers.json", encoding="utf-8")); assert isinstance(d.get("assets"), list); assert all(a.get("isin") and a.get("ticker") for a in d["assets"])'
+      - name: Hinweis
+        run: echo "Marktdaten werden privat durch den Cloudflare Worker aktualisiert; dieser Workflow veröffentlicht keine Marktdaten."

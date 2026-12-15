@@ -1,12 +1,101 @@
 {
   "assets": [
-    { "ticker": "AAPL", "isin": "US0378331005", "name": "Apple Inc.", "type": "stock" },
-    { "ticker": "MSFT", "isin": "US5949181045", "name": "Microsoft Corp.", "type": "stock" },
-    { "ticker": "O", "isin": "US7561091049", "name": "Realty Income", "type": "stock" },
-    { "ticker": "ALV.DE", "isin": "DE0008404005", "name": "Allianz SE", "type": "stock" },
-    { "ticker": "VWCE.DE", "isin": "IE00BK5BQT80", "name": "Vanguard FTSE All-World", "type": "etf" },
-    { "ticker": "BTC-EUR", "isin": "CRYPTO-BTC", "name": "Bitcoin", "type": "crypto" },
-    { "ticker": "ETH-EUR", "isin": "CRYPTO-ETH", "name": "Ethereum", "type": "crypto", "stakingApy": 3.4 },
-    { "ticker": "SOL-EUR", "isin": "CRYPTO-SOL", "name": "Solana", "type": "crypto", "stakingApy": 6.2 }
+    {
+      "ticker": "GB0002875804",
+      "isin": "GB0002875804",
+      "name": "British American Tobacco",
+      "type": "stock"
+    },
+    {
+      "ticker": "US04010L1035",
+      "isin": "US04010L1035",
+      "name": "Ares Capital",
+      "type": "stock"
+    },
+    {
+      "ticker": "US1912161007",
+      "isin": "US1912161007",
+      "name": "Coca-Cola",
+      "type": "stock"
+    },
+    {
+      "ticker": "US26740W1099",
+      "isin": "US26740W1099",
+      "name": "D-Wave Quantum",
+      "type": "stock"
+    },
+    {
+      "ticker": "US46222L1089",
+      "isin": "US46222L1089",
+      "name": "IonQ",
+      "type": "stock"
+    },
+    {
+      "ticker": "US9043111072",
+      "isin": "US9043111072",
+      "name": "Under Armour",
+      "type": "stock"
+    },
+    {
+      "ticker": "US92343V1044",
+      "isin": "US92343V1044",
+      "name": "Verizon Communications",
+      "type": "stock"
+    },
+    {
+      "ticker": "US94106L1098",
+      "isin": "US94106L1098",
+      "name": "Waste Management",
+      "type": "stock"
+    },
+    {
+      "ticker": "US98422D1054",
+      "isin": "US98422D1054",
+      "name": "Xpeng (ADR)",
+      "type": "stock"
+    },
+    {
+      "ticker": "DE000A0F5UH1",
+      "isin": "DE000A0F5UH1",
+      "name": "STOXX Global Dividend 100 EUR (Dist)",
+      "type": "etf"
+    },
+    {
+      "ticker": "IE0005AJA0P1",
+      "isin": "IE0005AJA0P1",
+      "name": "Global Quality Dividends USD (Dist)",
+      "type": "etf"
+    },
+    {
+      "ticker": "IE000KJPDY61",
+      "isin": "IE000KJPDY61",
+      "name": "World Equity High Income USD (Dist)",
+      "type": "etf"
+    },
+    {
+      "ticker": "BTC-EUR",
+      "isin": "CRYPTO-BTC",
+      "name": "Bitcoin",
+      "type": "crypto",
+      "eodhdSymbol": "BTC-USD.CC",
+      "currency": "USD"
+    },
+    {
+      "ticker": "ETH-EUR",
+      "isin": "CRYPTO-ETH",
+      "name": "Ethereum",
+      "type": "crypto",
+      "eodhdSymbol": "ETH-USD.CC",
+      "currency": "USD",
+      "stakingApy": 3.4
+    },
+    {
+      "ticker": "SUI",
+      "isin": "CRYPTO-SUI",
+      "name": "Sui",
+      "type": "crypto",
+      "eodhdSymbol": "SUI20947-USD.CC",
+      "currency": "USD"
+    }
   ]
 }
