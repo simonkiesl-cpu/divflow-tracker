@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T02:24:20.902551+00:00",
+  "updatedAt": "2026-12-16T02:30:42.385641+00:00",
   "fxToEur": {
     "EUR": 1.0,
-    "USD": 0.930899977684021,
-    "GBP": 1.1952999830245972,
-    "GBp": 0.011952999830245972,
-    "CHF": 1.0734000205993652,
-    "CAD": 0.6450999975204468,
-    "JPY": 0.005754000041633844
+    "USD": 0.9304999709129333,
+    "GBP": 1.1929999589920044,
+    "GBp": 0.011929999589920044,
+    "CHF": 1.0705000162124634,
+    "CAD": 0.6444000005722046,
+    "JPY": 0.005751399789005518
   },
   "assets": {
     "AAPL": {
@@ -16,11 +16,307 @@
       "name": "Apple Inc.",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 332.6700134277344,
+      "priceEur": 309.549437818112,
       "lastDividend": 0.27,
-      "lastDividendEur": 0.2513429939746857,
+      "lastDividendEur": 0.25123499214649203,
       "frequency": 4,
+      "reportedAnnualDividend": 1.08,
+      "reportedAnnualDividendEur": 1.0049399685859681,
+      "dividendHistory": [
+        {
+          "date": "2012-08-09",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-07",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-07",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-09",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-08",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-06",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-06",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-08",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-07",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-06",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-05",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-07",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-06",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-05",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-04",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-05",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-04",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-03",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-09",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-11",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-10",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-10",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-09",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-11",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-10",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-08",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-08",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-10",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-09",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-07",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-07",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-08",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-07",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-06",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-05",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-07",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-06",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-05",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-04",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-06",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-05",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-04",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-10",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-12",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-11",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-10",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-09",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-05-10",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-12",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-08",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-10",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-12",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-11",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-10",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-09",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-11",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-10",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-12",
+          "amount": 0.27,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-11-12",
       "payDate": "2026-11-16",
       "payMonths": [
@@ -29,7 +325,8 @@
         8,
         11
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "US0378331005": {
       "ticker": "AAPL",
@@ -37,11 +334,307 @@
       "name": "Apple Inc.",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 332.6700134277344,
+      "priceEur": 309.549437818112,
       "lastDividend": 0.27,
-      "lastDividendEur": 0.2513429939746857,
+      "lastDividendEur": 0.25123499214649203,
       "frequency": 4,
+      "reportedAnnualDividend": 1.08,
+      "reportedAnnualDividendEur": 1.0049399685859681,
+      "dividendHistory": [
+        {
+          "date": "2012-08-09",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-07",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-07",
+          "amount": 0.094643,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-09",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-08",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-06",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-06",
+          "amount": 0.108929,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-08",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-07",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-06",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-05",
+          "amount": 0.1175,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-07",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-06",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-05",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-04",
+          "amount": 0.13,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-05",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-04",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-03",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-09",
+          "amount": 0.1425,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-11",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-10",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-10",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-09",
+          "amount": 0.1575,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-11",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-10",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-08",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-08",
+          "amount": 0.1825,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-10",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-09",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-07",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-07",
+          "amount": 0.1925,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-08",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-07",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-06",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-05",
+          "amount": 0.205,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-07",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-06",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-05",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-04",
+          "amount": 0.22,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-06",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-05",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-04",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-10",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-12",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-11",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-10",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-09",
+          "amount": 0.24,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-05-10",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-12",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-08",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-10",
+          "amount": 0.25,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-12",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-11",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-10",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-09",
+          "amount": 0.26,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-11",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-10",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-12",
+          "amount": 0.27,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-11-12",
       "payDate": "2026-11-16",
       "payMonths": [
@@ -50,7 +643,8 @@
         8,
         11
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "MSFT": {
       "ticker": "MSFT",
@@ -58,11 +652,317 @@
       "name": "Microsoft Corp.",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 428.19000244140625,
+      "priceEur": 398.4307848169374,
       "lastDividend": 0.98,
-      "lastDividendEur": 0.9122819781303405,
+      "lastDividendEur": 0.9118899714946747,
       "frequency": 4,
+      "reportedAnnualDividend": 3.92,
+      "reportedAnnualDividendEur": 3.6475598859786986,
+      "dividendHistory": [
+        {
+          "date": "2012-02-14",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-05-15",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-08-14",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-13",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-19",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-14",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-13",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-19",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-18",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-13",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-19",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-18",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-17",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-19",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-18",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-17",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-16",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-17",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-16",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-15",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-14",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-16",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-15",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-15",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-14",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-16",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-15",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-14",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-20",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-15",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-14",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-20",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-19",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-20",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-19",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-18",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-17",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-19",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-18",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-17",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-16",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-18",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-17",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-16",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-15",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-17",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-16",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-14",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-05-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-21",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-20",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-15",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-21",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-20",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-19",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-21",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-20",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-19",
+          "amount": 0.98,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2027-02-18",
       "payDate": "2027-03-11",
       "payMonths": [
@@ -71,7 +971,8 @@
         8,
         11
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "US5949181045": {
       "ticker": "MSFT",
@@ -79,11 +980,317 @@
       "name": "Microsoft Corp.",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 428.19000244140625,
+      "priceEur": 398.4307848169374,
       "lastDividend": 0.98,
-      "lastDividendEur": 0.9122819781303405,
+      "lastDividendEur": 0.9118899714946747,
       "frequency": 4,
+      "reportedAnnualDividend": 3.92,
+      "reportedAnnualDividendEur": 3.6475598859786986,
+      "dividendHistory": [
+        {
+          "date": "2012-02-14",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-05-15",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-08-14",
+          "amount": 0.2,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-13",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-19",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-14",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-13",
+          "amount": 0.23,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-19",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-18",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-13",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-19",
+          "amount": 0.28,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-18",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-17",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-19",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-18",
+          "amount": 0.31,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-17",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-16",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-17",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-16",
+          "amount": 0.36,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-15",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-14",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-16",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-15",
+          "amount": 0.39,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-15",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-14",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-16",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-15",
+          "amount": 0.42,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-14",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-20",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-15",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-14",
+          "amount": 0.46,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-20",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-19",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-20",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-19",
+          "amount": 0.51,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-18",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-17",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-19",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-18",
+          "amount": 0.56,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-17",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-16",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-18",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-17",
+          "amount": 0.62,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-16",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-15",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-17",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-16",
+          "amount": 0.68,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-14",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-05-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-15",
+          "amount": 0.75,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-21",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-20",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-15",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-21",
+          "amount": 0.83,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-20",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-19",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-21",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-20",
+          "amount": 0.91,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-19",
+          "amount": 0.98,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2027-02-18",
       "payDate": "2027-03-11",
       "payMonths": [
@@ -92,7 +1299,8 @@
         8,
         11
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "O": {
       "ticker": "O",
@@ -100,11 +1308,917 @@
       "name": "Realty Income",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 59.13999938964844,
+      "priceEur": 55.02976771185877,
       "lastDividend": 0.274,
-      "lastDividendEur": 0.2550665938854218,
+      "lastDividendEur": 0.25495699203014377,
       "frequency": 12,
+      "reportedAnnualDividend": 3.29,
+      "reportedAnnualDividendEur": 3.0613449043035508,
+      "dividendHistory": [
+        {
+          "date": "2011-12-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-01-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-02-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-03-29",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-04-27",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-05-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-06-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-07-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-08-30",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-09-27",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-10-31",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-29",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-12-28",
+          "amount": 0.147287,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-01-30",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-27",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-03-27",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-04-29",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-30",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-06-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-07-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-09-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-10-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-12-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-01-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-03-28",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-04-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-06-27",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-07-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-28",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-09-29",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-10-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-26",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-12-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-01-29",
+          "amount": 0.18314,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-26",
+          "amount": 0.18314,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-03-30",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-04-29",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-28",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-06-29",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-07-30",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-28",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-09-29",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-10-29",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-27",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-12-30",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-01-28",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-26",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-03-30",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-04-28",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-27",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-06-29",
+          "amount": 0.193798,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-07-28",
+          "amount": 0.193798,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-30",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-09-29",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-10-28",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-29",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-12-29",
+          "amount": 0.196705,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-01-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-27",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-03-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-04-27",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-06-29",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-07-28",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-30",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-09-29",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-10-31",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-30",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-12-29",
+          "amount": 0.206395,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-01-31",
+          "amount": 0.212209,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-28",
+          "amount": 0.212209,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-03-29",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-04-30",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-06-29",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-07-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-09-28",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-10-31",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-30",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-12-31",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-01-31",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-28",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-03-29",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-04-30",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-31",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-06-28",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-07-31",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-30",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-09-30",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-10-31",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-29",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-12-31",
+          "amount": 0.22093,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-01-31",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-28",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-03-31",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-04-30",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-29",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-06-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-07-31",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-31",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-09-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-10-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-12-31",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-01-29",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-26",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-03-31",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-04-30",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-28",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-06-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-07-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-31",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-09-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-01",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-30",
+          "amount": 0.246,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-12-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-01-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-28",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-03-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-04-29",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-06-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-07-29",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-31",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-09-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-10-31",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-12-30",
+          "amount": 0.249,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-01-31",
+          "amount": 0.249,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-28",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-03-31",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-04-28",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-31",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-06-30",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-07-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-09-29",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-10-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-30",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-12-29",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-01-31",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-29",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-03-28",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-04-30",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-06-03",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-07-01",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-01",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-09-03",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-10-01",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-01",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-12-02",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-01-02",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-03",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-03-03",
+          "amount": 0.268,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-04-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-06-02",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-07-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-09-02",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-10-01",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-10-31",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-28",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-12-31",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-01-30",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-27",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-03-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-04-30",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-29",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-06-30",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-07-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-09-30",
+          "amount": 0.272,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 0.272,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-30",
+          "amount": 0.274,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-12-31",
       "payDate": "2027-01-15",
       "payMonths": [
@@ -121,7 +2235,8 @@
         11,
         12
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "US7561091049": {
       "ticker": "O",
@@ -129,11 +2244,917 @@
       "name": "Realty Income",
       "type": "stock",
       "currency": "USD",
-      "price": null,
-      "priceEur": null,
+      "price": 59.13999938964844,
+      "priceEur": 55.02976771185877,
       "lastDividend": 0.274,
-      "lastDividendEur": 0.2550665938854218,
+      "lastDividendEur": 0.25495699203014377,
       "frequency": 12,
+      "reportedAnnualDividend": 3.29,
+      "reportedAnnualDividendEur": 3.0613449043035508,
+      "dividendHistory": [
+        {
+          "date": "2011-12-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-01-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-02-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-03-29",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-04-27",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-05-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-06-28",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-07-30",
+          "amount": 0.141473,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-08-30",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-09-27",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-10-31",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-11-29",
+          "amount": 0.146318,
+          "currency": "USD"
+        },
+        {
+          "date": "2012-12-28",
+          "amount": 0.147287,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-01-30",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-02-27",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-03-27",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-04-29",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-05-30",
+          "amount": 0.175388,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-06-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-07-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-08-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-09-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-10-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-11-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2013-12-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-01-30",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-02-27",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-03-28",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-04-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-05-29",
+          "amount": 0.176357,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-06-27",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-07-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-08-28",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-09-29",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-10-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-11-26",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2014-12-30",
+          "amount": 0.177326,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-01-29",
+          "amount": 0.18314,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-02-26",
+          "amount": 0.18314,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-03-30",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-04-29",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-05-28",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-06-29",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-07-30",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-08-28",
+          "amount": 0.184109,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-09-29",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-10-29",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-11-27",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2015-12-30",
+          "amount": 0.185078,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-01-28",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-02-26",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-03-30",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-04-28",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-05-27",
+          "amount": 0.192829,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-06-29",
+          "amount": 0.193798,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-07-28",
+          "amount": 0.193798,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-08-30",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-09-29",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-10-28",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-11-29",
+          "amount": 0.195736,
+          "currency": "USD"
+        },
+        {
+          "date": "2016-12-29",
+          "amount": 0.196705,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-01-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-02-27",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-03-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-04-27",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-05-30",
+          "amount": 0.204457,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-06-29",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-07-28",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-08-30",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-09-29",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-10-31",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-11-30",
+          "amount": 0.205426,
+          "currency": "USD"
+        },
+        {
+          "date": "2017-12-29",
+          "amount": 0.206395,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-01-31",
+          "amount": 0.212209,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-02-28",
+          "amount": 0.212209,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-03-29",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-04-30",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-05-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-06-29",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-07-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-08-31",
+          "amount": 0.213178,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-09-28",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-10-31",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-11-30",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2018-12-31",
+          "amount": 0.214147,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-01-31",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-02-28",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-03-29",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-04-30",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-05-31",
+          "amount": 0.218992,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-06-28",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-07-31",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-08-30",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-09-30",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-10-31",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-11-29",
+          "amount": 0.219961,
+          "currency": "USD"
+        },
+        {
+          "date": "2019-12-31",
+          "amount": 0.22093,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-01-31",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-02-28",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-03-31",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-04-30",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-05-29",
+          "amount": 0.225775,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-06-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-07-31",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-08-31",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-09-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-10-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-11-30",
+          "amount": 0.226744,
+          "currency": "USD"
+        },
+        {
+          "date": "2020-12-31",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-01-29",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-02-26",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-03-31",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-04-30",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-05-28",
+          "amount": 0.227713,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-06-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-07-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-08-31",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-09-30",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-01",
+          "amount": 0.228682,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-11-30",
+          "amount": 0.246,
+          "currency": "USD"
+        },
+        {
+          "date": "2021-12-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-01-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-02-28",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-03-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-04-29",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-05-31",
+          "amount": 0.247,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-06-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-07-29",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-08-31",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-09-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-10-31",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-11-30",
+          "amount": 0.248,
+          "currency": "USD"
+        },
+        {
+          "date": "2022-12-30",
+          "amount": 0.249,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-01-31",
+          "amount": 0.249,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-02-28",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-03-31",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-04-28",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-05-31",
+          "amount": 0.255,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-06-30",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-07-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-08-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-09-29",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-10-31",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-11-30",
+          "amount": 0.256,
+          "currency": "USD"
+        },
+        {
+          "date": "2023-12-29",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-01-31",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-02-29",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-03-28",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-04-30",
+          "amount": 0.257,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-06-03",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-07-01",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-08-01",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-09-03",
+          "amount": 0.263,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-10-01",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-11-01",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2024-12-02",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-01-02",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-02-03",
+          "amount": 0.264,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-03-03",
+          "amount": 0.268,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-04-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-05-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-06-02",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-07-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-08-01",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-09-02",
+          "amount": 0.269,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-10-01",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-10-31",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-11-28",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2025-12-31",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-01-30",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-02-27",
+          "amount": 0.27,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-03-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-04-30",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-05-29",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-06-30",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-07-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-08-31",
+          "amount": 0.271,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-09-30",
+          "amount": 0.272,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 0.272,
+          "currency": "USD"
+        },
+        {
+          "date": "2026-11-30",
+          "amount": 0.274,
+          "currency": "USD"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-12-31",
       "payDate": "2027-01-15",
       "payMonths": [
@@ -150,7 +3171,8 @@
         11,
         12
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "ALV.DE": {
       "ticker": "ALV.DE",
@@ -158,17 +3180,99 @@
       "name": "Allianz SE",
       "type": "stock",
       "currency": "EUR",
-      "price": null,
-      "priceEur": null,
+      "price": 453.29998779296875,
+      "priceEur": 453.29998779296875,
       "lastDividend": 17.1,
       "lastDividendEur": 17.1,
       "frequency": 1,
+      "reportedAnnualDividend": 17.1,
+      "reportedAnnualDividendEur": 17.1,
+      "dividendHistory": [
+        {
+          "date": "2012-05-10",
+          "amount": 4.5,
+          "currency": "EUR"
+        },
+        {
+          "date": "2013-05-08",
+          "amount": 4.5,
+          "currency": "EUR"
+        },
+        {
+          "date": "2014-05-08",
+          "amount": 5.3,
+          "currency": "EUR"
+        },
+        {
+          "date": "2015-05-07",
+          "amount": 6.85,
+          "currency": "EUR"
+        },
+        {
+          "date": "2016-05-05",
+          "amount": 7.3,
+          "currency": "EUR"
+        },
+        {
+          "date": "2017-05-04",
+          "amount": 7.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2018-05-10",
+          "amount": 8.0,
+          "currency": "EUR"
+        },
+        {
+          "date": "2019-05-09",
+          "amount": 9.0,
+          "currency": "EUR"
+        },
+        {
+          "date": "2020-05-07",
+          "amount": 9.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2021-05-06",
+          "amount": 9.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2022-05-05",
+          "amount": 10.8,
+          "currency": "EUR"
+        },
+        {
+          "date": "2023-05-05",
+          "amount": 11.4,
+          "currency": "EUR"
+        },
+        {
+          "date": "2024-05-09",
+          "amount": 13.8,
+          "currency": "EUR"
+        },
+        {
+          "date": "2025-05-09",
+          "amount": 15.4,
+          "currency": "EUR"
+        },
+        {
+          "date": "2026-05-08",
+          "amount": 17.1,
+          "currency": "EUR"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-05-08",
       "payDate": null,
       "payMonths": [
         5
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "DE0008404005": {
       "ticker": "ALV.DE",
@@ -176,17 +3280,99 @@
       "name": "Allianz SE",
       "type": "stock",
       "currency": "EUR",
-      "price": null,
-      "priceEur": null,
+      "price": 453.29998779296875,
+      "priceEur": 453.29998779296875,
       "lastDividend": 17.1,
       "lastDividendEur": 17.1,
       "frequency": 1,
+      "reportedAnnualDividend": 17.1,
+      "reportedAnnualDividendEur": 17.1,
+      "dividendHistory": [
+        {
+          "date": "2012-05-10",
+          "amount": 4.5,
+          "currency": "EUR"
+        },
+        {
+          "date": "2013-05-08",
+          "amount": 4.5,
+          "currency": "EUR"
+        },
+        {
+          "date": "2014-05-08",
+          "amount": 5.3,
+          "currency": "EUR"
+        },
+        {
+          "date": "2015-05-07",
+          "amount": 6.85,
+          "currency": "EUR"
+        },
+        {
+          "date": "2016-05-05",
+          "amount": 7.3,
+          "currency": "EUR"
+        },
+        {
+          "date": "2017-05-04",
+          "amount": 7.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2018-05-10",
+          "amount": 8.0,
+          "currency": "EUR"
+        },
+        {
+          "date": "2019-05-09",
+          "amount": 9.0,
+          "currency": "EUR"
+        },
+        {
+          "date": "2020-05-07",
+          "amount": 9.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2021-05-06",
+          "amount": 9.6,
+          "currency": "EUR"
+        },
+        {
+          "date": "2022-05-05",
+          "amount": 10.8,
+          "currency": "EUR"
+        },
+        {
+          "date": "2023-05-05",
+          "amount": 11.4,
+          "currency": "EUR"
+        },
+        {
+          "date": "2024-05-09",
+          "amount": 13.8,
+          "currency": "EUR"
+        },
+        {
+          "date": "2025-05-09",
+          "amount": 15.4,
+          "currency": "EUR"
+        },
+        {
+          "date": "2026-05-08",
+          "amount": 17.1,
+          "currency": "EUR"
+        }
+      ],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": "2026-05-08",
       "payDate": null,
       "payMonths": [
         5
       ],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "VWCE.DE": {
       "ticker": "VWCE.DE",
@@ -194,15 +3380,21 @@
       "name": "Vanguard FTSE All-World",
       "type": "etf",
       "currency": "EUR",
-      "price": null,
-      "priceEur": null,
+      "price": 164.52000427246094,
+      "priceEur": 164.52000427246094,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "IE00BK5BQT80": {
       "ticker": "VWCE.DE",
@@ -210,15 +3402,21 @@
       "name": "Vanguard FTSE All-World",
       "type": "etf",
       "currency": "EUR",
-      "price": null,
-      "priceEur": null,
+      "price": 164.52000427246094,
+      "priceEur": 164.52000427246094,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "BTC-EUR": {
       "ticker": "BTC-EUR",
@@ -226,15 +3424,21 @@
       "name": "Bitcoin",
       "type": "crypto",
       "currency": "EUR",
-      "price": 42389.359375,
-      "priceEur": 42389.359375,
+      "price": 41395.8515625,
+      "priceEur": 41395.8515625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "CRYPTO-BTC": {
       "ticker": "BTC-EUR",
@@ -242,15 +3446,21 @@
       "name": "Bitcoin",
       "type": "crypto",
       "currency": "EUR",
-      "price": 42389.359375,
-      "priceEur": 42389.359375,
+      "price": 41395.8515625,
+      "priceEur": 41395.8515625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 0.0
+      "stakingApy": 0.0,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "ETH-EUR": {
       "ticker": "ETH-EUR",
@@ -258,15 +3468,21 @@
       "name": "Ethereum",
       "type": "crypto",
       "currency": "EUR",
-      "price": 1292.8599853515625,
-      "priceEur": 1292.8599853515625,
+      "price": 1289.1500244140625,
+      "priceEur": 1289.1500244140625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 3.4
+      "stakingApy": 3.4,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "CRYPTO-ETH": {
       "ticker": "ETH-EUR",
@@ -274,15 +3490,21 @@
       "name": "Ethereum",
       "type": "crypto",
       "currency": "EUR",
-      "price": 1292.8599853515625,
-      "priceEur": 1292.8599853515625,
+      "price": 1289.1500244140625,
+      "priceEur": 1289.1500244140625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 3.4
+      "stakingApy": 3.4,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "SOL-EUR": {
       "ticker": "SOL-EUR",
@@ -290,15 +3512,21 @@
       "name": "Solana",
       "type": "crypto",
       "currency": "EUR",
-      "price": 51.68000030517578,
-      "priceEur": 51.68000030517578,
+      "price": 51.220001220703125,
+      "priceEur": 51.220001220703125,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 6.2
+      "stakingApy": 6.2,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     },
     "CRYPTO-SOL": {
       "ticker": "SOL-EUR",
@@ -306,15 +3534,21 @@
       "name": "Solana",
       "type": "crypto",
       "currency": "EUR",
-      "price": 51.68000030517578,
-      "priceEur": 51.68000030517578,
+      "price": 51.220001220703125,
+      "priceEur": 51.220001220703125,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
+      "reportedAnnualDividend": null,
+      "reportedAnnualDividendEur": null,
+      "dividendHistory": [],
+      "dividendHistoryAvailable": true,
+      "dividendHistoryUpdatedAt": "2026-12-16T02:30:42.385641+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
-      "stakingApy": 6.2
+      "stakingApy": 6.2,
+      "priceUpdatedAt": "2026-12-16T02:30:42.385641+00:00"
     }
   }
 }
