@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T00:27:53.445687+00:00",
+  "updatedAt": "2026-12-17T13:36:38.295145+00:00",
   "fxToEur": {
     "EUR": 1.0,
-    "USD": 0.9366999864578247,
-    "GBP": 1.1949000358581543,
-    "GBp": 0.011949000358581542,
-    "CHF": 1.073199987411499,
-    "CAD": 0.6467000246047974,
-    "JPY": 0.005778399761766195
+    "USD": 0.9334999918937683,
+    "GBP": 1.1923999786376953,
+    "GBp": 0.011923999786376954,
+    "CHF": 1.0750999450683594,
+    "CAD": 0.646399974822998,
+    "JPY": 0.005791299976408482
   },
   "assets": {
     "AAPL": {
@@ -17,12 +17,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 326.57000732421875,
-      "priceEur": 305.8981214381274,
+      "priceEur": 304.85309918990606,
       "lastDividend": 0.27,
-      "lastDividendEur": 0.2529089963436127,
+      "lastDividendEur": 0.25204499781131745,
       "frequency": 4,
       "reportedAnnualDividend": 1.08,
-      "reportedAnnualDividendEur": 1.0116359853744508,
+      "reportedAnnualDividendEur": 1.0081799912452698,
       "dividendHistory": [
         {
           "date": "2012-08-09",
@@ -316,7 +316,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-11-12",
       "payDate": "2026-11-16",
       "payMonths": [
@@ -326,7 +326,7 @@
         11
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "US0378331005": {
       "ticker": "AAPL",
@@ -335,12 +335,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 326.57000732421875,
-      "priceEur": 305.8981214381274,
+      "priceEur": 304.85309918990606,
       "lastDividend": 0.27,
-      "lastDividendEur": 0.2529089963436127,
+      "lastDividendEur": 0.25204499781131745,
       "frequency": 4,
       "reportedAnnualDividend": 1.08,
-      "reportedAnnualDividendEur": 1.0116359853744508,
+      "reportedAnnualDividendEur": 1.0081799912452698,
       "dividendHistory": [
         {
           "date": "2012-08-09",
@@ -634,7 +634,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-11-12",
       "payDate": "2026-11-16",
       "payMonths": [
@@ -644,7 +644,7 @@
         11
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "MSFT": {
       "ticker": "MSFT",
@@ -653,12 +653,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 422.2900085449219,
-      "priceEur": 395.559045285303,
+      "priceEur": 394.2077195535039,
       "lastDividend": 0.98,
-      "lastDividendEur": 0.9179659867286682,
+      "lastDividendEur": 0.9148299920558929,
       "frequency": 4,
       "reportedAnnualDividend": 3.92,
-      "reportedAnnualDividendEur": 3.671863946914673,
+      "reportedAnnualDividendEur": 3.6593199682235715,
       "dividendHistory": [
         {
           "date": "2012-02-14",
@@ -962,7 +962,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2027-02-18",
       "payDate": "2027-03-11",
       "payMonths": [
@@ -972,7 +972,7 @@
         11
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "US5949181045": {
       "ticker": "MSFT",
@@ -981,12 +981,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 422.2900085449219,
-      "priceEur": 395.559045285303,
+      "priceEur": 394.2077195535039,
       "lastDividend": 0.98,
-      "lastDividendEur": 0.9179659867286682,
+      "lastDividendEur": 0.9148299920558929,
       "frequency": 4,
       "reportedAnnualDividend": 3.92,
-      "reportedAnnualDividendEur": 3.671863946914673,
+      "reportedAnnualDividendEur": 3.6593199682235715,
       "dividendHistory": [
         {
           "date": "2012-02-14",
@@ -1290,7 +1290,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2027-02-18",
       "payDate": "2027-03-11",
       "payMonths": [
@@ -1300,7 +1300,7 @@
         11
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "O": {
       "ticker": "O",
@@ -1309,12 +1309,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 57.97999954223633,
-      "priceEur": 54.30986478603745,
+      "priceEur": 54.1243291026783,
       "lastDividend": 0.274,
-      "lastDividendEur": 0.256655796289444,
+      "lastDividendEur": 0.2557789977788925,
       "frequency": 12,
       "reportedAnnualDividend": 3.29,
-      "reportedAnnualDividendEur": 3.081742955446243,
+      "reportedAnnualDividendEur": 3.071214973330498,
       "dividendHistory": [
         {
           "date": "2011-12-28",
@@ -2218,7 +2218,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-12-31",
       "payDate": "2027-01-15",
       "payMonths": [
@@ -2236,7 +2236,7 @@
         12
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "US7561091049": {
       "ticker": "O",
@@ -2245,12 +2245,12 @@
       "type": "stock",
       "currency": "USD",
       "price": 57.97999954223633,
-      "priceEur": 54.30986478603745,
+      "priceEur": 54.1243291026783,
       "lastDividend": 0.274,
-      "lastDividendEur": 0.256655796289444,
+      "lastDividendEur": 0.2557789977788925,
       "frequency": 12,
       "reportedAnnualDividend": 3.29,
-      "reportedAnnualDividendEur": 3.081742955446243,
+      "reportedAnnualDividendEur": 3.071214973330498,
       "dividendHistory": [
         {
           "date": "2011-12-28",
@@ -3154,7 +3154,7 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-12-31",
       "payDate": "2027-01-15",
       "payMonths": [
@@ -3172,7 +3172,7 @@
         12
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "ALV.DE": {
       "ticker": "ALV.DE",
@@ -3180,8 +3180,8 @@
       "name": "Allianz SE",
       "type": "stock",
       "currency": "EUR",
-      "price": 450.20001220703125,
-      "priceEur": 450.20001220703125,
+      "price": 454.3999938964844,
+      "priceEur": 454.3999938964844,
       "lastDividend": 17.1,
       "lastDividendEur": 17.1,
       "frequency": 1,
@@ -3265,14 +3265,14 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-05-08",
       "payDate": null,
       "payMonths": [
         5
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "DE0008404005": {
       "ticker": "ALV.DE",
@@ -3280,8 +3280,8 @@
       "name": "Allianz SE",
       "type": "stock",
       "currency": "EUR",
-      "price": 450.20001220703125,
-      "priceEur": 450.20001220703125,
+      "price": 454.3999938964844,
+      "priceEur": 454.3999938964844,
       "lastDividend": 17.1,
       "lastDividendEur": 17.1,
       "frequency": 1,
@@ -3365,14 +3365,14 @@
         }
       ],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": "2026-05-08",
       "payDate": null,
       "payMonths": [
         5
       ],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "VWCE.DE": {
       "ticker": "VWCE.DE",
@@ -3380,8 +3380,8 @@
       "name": "Vanguard FTSE All-World",
       "type": "etf",
       "currency": "EUR",
-      "price": 161.9199981689453,
-      "priceEur": 161.9199981689453,
+      "price": 164.6999969482422,
+      "priceEur": 164.6999969482422,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3389,12 +3389,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "IE00BK5BQT80": {
       "ticker": "VWCE.DE",
@@ -3402,8 +3402,8 @@
       "name": "Vanguard FTSE All-World",
       "type": "etf",
       "currency": "EUR",
-      "price": 161.9199981689453,
-      "priceEur": 161.9199981689453,
+      "price": 164.6999969482422,
+      "priceEur": 164.6999969482422,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3411,12 +3411,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "BTC-EUR": {
       "ticker": "BTC-EUR",
@@ -3424,8 +3424,8 @@
       "name": "Bitcoin",
       "type": "crypto",
       "currency": "EUR",
-      "price": 41090.12890625,
-      "priceEur": 41090.12890625,
+      "price": 42459.58984375,
+      "priceEur": 42459.58984375,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3433,12 +3433,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "CRYPTO-BTC": {
       "ticker": "BTC-EUR",
@@ -3446,8 +3446,8 @@
       "name": "Bitcoin",
       "type": "crypto",
       "currency": "EUR",
-      "price": 41090.12890625,
-      "priceEur": 41090.12890625,
+      "price": 42459.58984375,
+      "priceEur": 42459.58984375,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3455,12 +3455,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 0.0,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "ETH-EUR": {
       "ticker": "ETH-EUR",
@@ -3468,8 +3468,8 @@
       "name": "Ethereum",
       "type": "crypto",
       "currency": "EUR",
-      "price": 1270.4300537109375,
-      "priceEur": 1270.4300537109375,
+      "price": 1341.1500244140625,
+      "priceEur": 1341.1500244140625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3477,12 +3477,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 3.4,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "CRYPTO-ETH": {
       "ticker": "ETH-EUR",
@@ -3490,8 +3490,8 @@
       "name": "Ethereum",
       "type": "crypto",
       "currency": "EUR",
-      "price": 1270.4300537109375,
-      "priceEur": 1270.4300537109375,
+      "price": 1341.1500244140625,
+      "priceEur": 1341.1500244140625,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3499,12 +3499,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 3.4,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "SOL-EUR": {
       "ticker": "SOL-EUR",
@@ -3512,8 +3512,8 @@
       "name": "Solana",
       "type": "crypto",
       "currency": "EUR",
-      "price": 50.619998931884766,
-      "priceEur": 50.619998931884766,
+      "price": 53.08000183105469,
+      "priceEur": 53.08000183105469,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3521,12 +3521,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 6.2,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     },
     "CRYPTO-SOL": {
       "ticker": "SOL-EUR",
@@ -3534,8 +3534,8 @@
       "name": "Solana",
       "type": "crypto",
       "currency": "EUR",
-      "price": 50.619998931884766,
-      "priceEur": 50.619998931884766,
+      "price": 53.08000183105469,
+      "priceEur": 53.08000183105469,
       "lastDividend": 0.0,
       "lastDividendEur": 0.0,
       "frequency": 0,
@@ -3543,12 +3543,12 @@
       "reportedAnnualDividendEur": null,
       "dividendHistory": [],
       "dividendHistoryAvailable": true,
-      "dividendHistoryUpdatedAt": "2026-12-17T00:27:53.445687+00:00",
+      "dividendHistoryUpdatedAt": "2026-12-17T13:36:38.295145+00:00",
       "exDividendDate": null,
       "payDate": null,
       "payMonths": [],
       "stakingApy": 6.2,
-      "priceUpdatedAt": "2026-12-17T00:27:53.445687+00:00"
+      "priceUpdatedAt": "2026-12-17T13:36:38.295145+00:00"
     }
   }
 }
