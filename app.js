@@ -6,6 +6,7 @@ if (window.pdfjsLib) {
 
 const STORAGE_KEY = 'divflow_transactions_v1';
 const DIVIDEND_OVERRIDES_KEY = 'divflow_dividend_overrides_v1';
+const MARKET_ENDPOINT_CONFIG_KEY = 'divflow_market_endpoint_v1';
 let dividendOverrides = {};
 let transactions = [];
 let importWarnings = [];
@@ -69,16 +70,52 @@ function saveLocalDividendOverrides() {
   localStorage.setItem(DIVIDEND_OVERRIDES_KEY, JSON.stringify(dividendOverrides));
 }
 
-async function fetchMarketData() {
+function getMarketEndpointConfig() {
   try {
-    const res = await fetch('./market_data.json?t=' + Date.now());
-    if (!res.ok) throw new Error('Noch keine market_data.json vorhanden');
-    marketData = await res.json();
-    const dt = new Date(marketData.updatedAt);
-    document.getElementById('market-status').textContent =
-      `Kurse: ${dt.toLocaleDateString('de-DE')} ${dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`;
+    const raw = localStorage.getItem(MARKET_ENDPOINT_CONFIG_KEY);
+    return raw ? JSON.parse(raw) : null;
   } catch (e) {
-    document.getElementById('market-status').textContent = 'Marktdaten nicht verfügbar – Prognose eingeschränkt';
+    return null;
+  }
+}
+
+function updateMarketStatus(label) {
+  const status = document.getElementById('market-status');
+  const dt = new Date(marketData.updatedAt);
+  const stamp = Number.isNaN(dt.getTime()) ? '' :
+    ' ' + dt.toLocaleDateString('de-DE') + ' ' + dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  status.textContent = label + stamp;
+}
+
+async function fetchMarketData() {
+  const config = getMarketEndpointConfig();
+  try {
+    let res;
+    let sourceLabel;
+    if (config && config.url && config.token) {
+      res = await fetch(config.url.replace(/\/+$/, '') + '/market-data', {
+        headers: { Authorization: 'Bearer ' + config.token },
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+      if (!res.ok) throw new Error('Privater Endpunkt antwortet mit HTTP ' + res.status);
+      marketData = await res.json();
+      if (!marketData || !marketData.assets || !marketData.updatedAt) {
+        throw new Error('Antwort des privaten Endpunkts ist unvollständig');
+      }
+      sourceLabel = 'Privat aktualisiert:';
+    } else {
+      res = await fetch('./market_data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Noch keine market_data.json vorhanden');
+      marketData = await res.json();
+      sourceLabel = 'Öffentliche Altdaten:';
+    }
+    updateMarketStatus(sourceLabel);
+    return true;
+  } catch (e) {
+    document.getElementById('market-status').textContent =
+      config && config.url ? 'Privater Marktdaten-Endpunkt nicht erreichbar' : 'Marktdaten nicht verfügbar – Prognose eingeschränkt';
+    return false;
   }
 }
 
@@ -527,19 +564,19 @@ function calculatePortfolioState(includeStaking) {
       ? Number(mInfo.lastDividendEur) * Number(mInfo.frequency)
       : 0;
     let annualDividendPerShareEur = 0;
-    let dividendDataStatus = 'Keine Yahoo-Daten';
+    let dividendDataStatus = 'Keine Anbieterdaten';
     if (hasLocalAnnualRate) {
       annualDividendPerShareEur = Number(localOverride.annualDividendEur);
       dividendDataStatus = 'Lokal manuell';
     } else if (hasReportedAnnualRate) {
       annualDividendPerShareEur = reportedAnnualDividendEur;
-      dividendDataStatus = 'Yahoo-Jahresrate';
+      dividendDataStatus = 'Datenanbieter, letzte 12 Monate';
     } else if (dividendHistoryAvailable) {
       annualDividendPerShareEur = trailingDividendPerShareEur;
-      dividendDataStatus = 'Yahoo-Historie, letzte 12 Monate';
+      dividendDataStatus = 'Historie der letzten 12 Monate';
     } else if (legacyAnnualDividendEur > 0) {
       annualDividendPerShareEur = legacyAnnualDividendEur;
-      dividendDataStatus = 'Yahoo-Schätzung aus letzter Zahlung';
+      dividendDataStatus = 'Schätzung aus letzter Zahlung';
     }
 
     let annualAssetCashflow = 0;
@@ -729,7 +766,7 @@ function renderDividendSettings(positions) {
   annualInput.value = override.annualDividendEur !== null && override.annualDividendEur !== undefined && Number.isFinite(Number(override.annualDividendEur))
     ? override.annualDividendEur
     : '';
-  status.textContent = 'Leer lassen: Yahoo-Schätzung verwenden. Jahresbetrag wird brutto je Anteil in EUR gespeichert.';
+  status.textContent = 'Leer lassen: Marktdaten-Schätzung verwenden. Jahresbetrag wird brutto je Anteil in EUR gespeichert.';
 }
 
 function saveDividendSettings() {
@@ -749,7 +786,7 @@ function saveDividendSettings() {
   }
   if (!yahooTicker && annualDividendEur === null) {
     delete dividendOverrides[ticker];
-    status.textContent = 'Lokale Korrektur entfernt; Yahoo-Werte werden wieder verwendet.';
+    status.textContent = 'Lokale Korrektur entfernt; Anbieterdaten werden wieder verwendet.';
   } else {
     dividendOverrides[ticker] = { yahooTicker, annualDividendEur };
     status.textContent = 'Dividenden-Einstellung nur auf diesem Gerät gespeichert.';
@@ -766,8 +803,8 @@ function renderPositions(positions) {
   }
   container.innerHTML = positions.map((p) => {
     const historyMarkup = p.dividendHistoryByYear.length
-      ? `<details class="dividend-history-details"><summary>Yahoo-Historie je Anteil</summary><span class="item-meta">${p.dividendHistoryByYear.map(([year, amount]) => `${year}: ${fmtEur(amount)}`).join(' · ')} · zum aktuellen Wechselkurs umgerechnet</span></details>`
-      : `<span class="item-meta">Yahoo-Historie: ${p.dividendHistoryAvailable ? 'keine Ausschüttungen erfasst' : 'nicht verfügbar'}</span>`;
+      ? `<details class="dividend-history-details"><summary>Marktdaten-Historie je Anteil</summary><span class="item-meta">${p.dividendHistoryByYear.map(([year, amount]) => `${year}: ${fmtEur(amount)}`).join(' · ')} · zum aktuellen Wechselkurs umgerechnet</span></details>`
+      : `<span class="item-meta">Marktdaten-Historie: ${p.dividendHistoryAvailable ? 'keine Ausschüttungen erfasst' : 'nicht verfügbar'}</span>`;
     return `
     <div class="list-item">
       <div class="item-left">
@@ -895,6 +932,35 @@ function setupNavigation() {
 }
 
 function setupEventListeners() {
+  const marketConfig = getMarketEndpointConfig();
+  if (marketConfig) {
+    document.getElementById('market-endpoint-url').value = marketConfig.url || '';
+    document.getElementById('market-endpoint-token').value = marketConfig.token || '';
+    document.getElementById('market-endpoint-status').textContent = 'Zugangsdaten sind nur auf diesem Gerät gespeichert.';
+  }
+  document.getElementById('btn-save-market-endpoint').addEventListener('click', async () => {
+    const urlField = document.getElementById('market-endpoint-url');
+    const tokenField = document.getElementById('market-endpoint-token');
+    const status = document.getElementById('market-endpoint-status');
+    const url = urlField.value.trim().replace(/\/+$/, '');
+    const token = tokenField.value.trim();
+    if (!url && !token) {
+      localStorage.removeItem(MARKET_ENDPOINT_CONFIG_KEY);
+      status.textContent = 'Privater Endpunkt getrennt.';
+      await fetchMarketData();
+      renderAll();
+      return;
+    }
+    if (!url.startsWith('https://') || !token) {
+      status.textContent = 'Bitte eine HTTPS-Worker-URL und den Leseschlüssel eingeben.';
+      return;
+    }
+    localStorage.setItem(MARKET_ENDPOINT_CONFIG_KEY, JSON.stringify({ url, token }));
+    status.textContent = 'Verbindung wird geprüft …';
+    const connected = await fetchMarketData();
+    status.textContent = connected ? 'Verbunden. Daten wurden geladen.' : 'Verbindung fehlgeschlagen. URL und Leseschlüssel prüfen.';
+    renderAll();
+  });
   document.getElementById('toggle-staking').addEventListener('change', renderAll);
   document.getElementById('dividend-position-select').addEventListener('change', () => {
     const positions = calculatePortfolioState(document.getElementById('toggle-staking').checked).activePositions;
