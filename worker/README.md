@@ -1,6 +1,6 @@
 # Privater DivFlow-Marktdaten-Worker
 
-Der Worker aktualisiert Marktdaten einmal täglich in zwei Batches um 04:00 und 04:10 UTC in Cloudflare KV. Er ruft nur Kennungen aus scripts/tickers.json ab. Die Liste wird lokal aus dem Trade-Republic-Export auf aktuelle Nettobestände gefiltert. Portfolio-Bestände, Stückzahlen, Transaktionen und Broker-Zugangsdaten werden nicht an den Worker gesendet.
+Der Worker startet einmal täglich um 04:07 UTC und aktualisiert Marktdaten in Cloudflare KV. Er ruft nur Kennungen aus scripts/tickers.json ab. Die Liste wird lokal aus dem Trade-Republic-Export auf aktuelle Nettobestände gefiltert. Portfolio-Bestände, Stückzahlen, Transaktionen und Broker-Zugangsdaten werden nicht an den Worker gesendet.
 
 ## Cloudflare Einrichtung
 
@@ -10,7 +10,7 @@ Der Worker aktualisiert Marktdaten einmal täglich in zwei Batches um 04:00 und 
 4. Lege die beiden Worker-Secrets an:
    - npx wrangler secret put EODHD_API_TOKEN — EOD Historical Data API-Schlüssel.
    - npx wrangler secret put DIVFLOW_READ_TOKEN — langer, zufälliger Leseschlüssel (mindestens 32 zufällige Bytes).
-5. Nach den zwei täglichen Batches erscheinen die Daten im geschützten Endpunkt. Bis zu zwölf Wertpapierkennungen laufen im ersten Batch; die drei Coins im zweiten.
+5. Nach dem täglichen Lauf erscheinen die verfügbaren Daten im Endpunkt. Die erste Befüllung kann mehrere Tage dauern.
 6. Kopiere die Worker-URL und den Leseschlüssel in der App unter Import → Privater Marktdaten-Endpunkt. Der Leseschlüssel bleibt nur in diesem Browser und wird nicht in Backup-JSON exportiert.
 
 ## Kennungen nach einem neuen TR-Export aktualisieren
@@ -31,7 +31,9 @@ Kontrolliere danach git diff scripts/tickers.json und committe nur diese öffent
 
 ## Aufrufvolumen und Prognose
 
-Für den aktuellen Bestand werden täglich etwa 27 EODHD-Aufrufe gebraucht: je ein Kurs- und Dividendenaufruf für 12 Aktien-/ETF-Positionen und je ein Kursaufruf für drei Coins. Die erstmalige ISIN-Zuordnung benötigt zusätzlich etwa 12 Suchaufrufe. Der EODHD Free-Plan umfasst 20 API-Aufrufe pro Tag; für den vollständigen täglichen Abruf wird daher voraussichtlich ein bezahlter Plan benötigt. Es wird kein Anbieter-Abo automatisch abgeschlossen.
+Der Worker begrenzt EODHD-Anfragen pro Lauf auf 20. Auch ISIN-Suchen und fehlgeschlagene Anfragen zählen. Nach der Zuordnung benötigen 12 Wertpapiere und 3 Coins typischerweise 15 Kursabfragen pro Tag. Die übrigen 5 Aufrufe aktualisieren Dividenden reihum. Bei 12 Wertpapieren dauert ein vollständiger Dividendenzyklus etwa 3 Tage. Neue oder nicht auflösbare ISINs benötigen zusätzliche Suchaufrufe und können die erste Befüllung verzögern. Bei mehr als 15 Positionen rotieren auch die Kurse. Nicht verfügbare Daten bleiben auf dem letzten bekannten Stand.
+
+Der Tageszähler gilt für diesen Worker-Lauf. Weitere Anwendungen mit demselben EODHD-Schlüssel verbrauchen ebenfalls das Anbieterlimit. Der Free-Plan begrenzt außerdem die verfügbare Historie auf ein Jahr. Siehe [EODHD API-Limits](https://eodhd.com/financial-apis/api-limits) und [Tarife](https://eodhd.com/pricing/).
 
 Wechselkurse kommen vom Frankfurter-Dienst auf Basis der EZB-Referenzkurse. Die Dividendenprognose verwendet die Ausschüttungssumme der letzten zwölf Monate; das ist eine Schätzung, keine offiziell gemeldete Forward-Jahresrate.
 
